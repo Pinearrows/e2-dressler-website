@@ -3,268 +3,116 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>e2-Dressler · Elektroprüfung, Eventtechnik &amp; Vermietung in Kaufbeuren</title>
-  <meta name="description" content="e2-Dressler in Kaufbeuren &amp; Allgäu: DGUV V3 Geräteprüfung, DIN VDE 0100 Anlagenprüfung, Event- &amp; Veranstaltungstechnik sowie Stromerzeuger-Vermietung." />
+  <title>e2-Dressler · Elektro- &amp; Eventtechnik</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="e2-Dressler – DGUV V3 Prüfservice, DIN VDE 0100, Event- &amp; Veranstaltungstechnik sowie Vermietung in Kaufbeuren &amp; Allgäu." />
+  <style>
+    :root {
+      --yellow: #FDB709;
+      --dark: #1E2126;
+      --muted: #5A616E;
+      --bg: #F6F7F9;
+      --card: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      max-width: 680px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 44px 36px 36px;
+      box-shadow: 0 14px 40px rgba(18, 22, 28, 0.08);
+      border-top: 5px solid var(--yellow);
+      text-align: center;
+    }
+    .logo {
+      max-width: 400px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 24px;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      background: #FFF6D6;
+      color: #8A5E00;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary { background: var(--yellow); color: var(--dark); }
+    .btn-secondary { background: var(--dark); color: #FFFFFF; }
+    footer {
+      border-top: 1px solid #E6E9EF;
+      padding-top: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    footer strong { color: var(--dark); }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-link" href="#top" aria-label="e2-Dressler Startseite">
-        <img class="brand-logo" src="logo.svg" alt="e2-Dressler – Elektro- &amp; Eventtechnik" />
-      </a>
-      <nav class="nav-links" aria-label="Hauptnavigation">
-        <a href="#leistungen">Leistungen</a>
-        <a href="#ablauf">Ablauf</a>
-        <a href="#kontakt">Kontakt</a>
-        <a href="#impressum">Impressum</a>
-      </nav>
-      <a class="header-cta" href="tel:+4915225764767">+49 1522 5764767</a>
+  <main class="card">
+    <img class="logo" src="logo.svg" alt="e2-Dressler – Elektro- &amp; Eventtechnik" />
+    <div class="badge">Website im Aufbau</div>
+    <h1>Elektrotechnik, Prüfservice &amp; Eventtechnik in Kaufbeuren &amp; Allgäu</h1>
+    <p class="lead">
+      DGUV V3 Geräteprüfungen · DIN VDE 0100 · Veranstaltungstechnik &amp; Stromerzeuger-Vermietung.<br />
+      Unsere neue Website entsteht gerade – für Anfragen sind wir selbstverständlich schon erreichbar:
+    </p>
+    <div class="contact">
+      <a class="btn btn-primary" href="mailto:info@e2-dressler.de">info@e2-dressler.de</a>
+      <a class="btn btn-secondary" href="tel:+4915225764767">+49 1522 5764767</a>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Kaufbeuren · Ostallgäu &amp; Umgebung</p>
-          <h1>Elektroprüfung, Eventtechnik &amp; Stromversorgung aus einer Hand.</h1>
-          <p class="hero-lead">
-            Prüfungen nach DGUV V3 und DIN VDE 0100 für Betriebe, Werkstätten und Büros –
-            sowie Vermietung von Veranstaltungstechnik und mobilen Stromerzeugern im Allgäu.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:info@e2-dressler.de?subject=Anfrage%20e2-Dressler">Anfrage per E-Mail</a>
-            <a class="btn btn-outline" href="tel:+4915225764767">Direkt anrufen</a>
-          </div>
-          <div class="hero-meta">
-            <span><strong>Jonathan Dressler</strong> · Staatlich geprüfter Techniker</span>
-            <span>Eingetragen bei der <strong>HWK Schwaben</strong></span>
-          </div>
-        </div>
-
-        <figure class="hero-media">
-          <div class="hero-photo-frame">
-            <img src="assets/img/pruefservice.jpg" alt="DGUV V3 Prüfung eines elektrischen Handwerkzeugs mit Prüfgerät auf einer Werkbank" />
-          </div>
-          <figcaption class="hero-caption">
-            <span>Geräteprüfung nach DIN EN 50678 / 50699</span>
-            <span>Inkl. Prüfplakette &amp; PDF-Protokoll</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="leistungen" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Leistungen</p>
-          <h2>Klare Schwerpunkte statt Bauchladen.</h2>
-          <p>
-            Ob wiederkehrende Sicherheitsprüfung im Betrieb oder verlässliche Technik für Ihre Veranstaltung –
-            sauber dokumentiert, termintreu und direkt vor Ort.
-          </p>
-        </div>
-
-        <div class="service-list">
-          <article class="service-row">
-            <div class="service-num">01</div>
-            <div class="service-title-col">
-              <h3>DGUV V3 &amp; DIN VDE 0100 Prüfservice</h3>
-              <p class="service-sub">Betriebsmittel &amp; elektrische Anlagen</p>
-            </div>
-            <div class="service-body">
-              <p>
-                Normgerechte Prüfung ortsveränderlicher Geräte und ortsfester Anlagen für Handwerksbetriebe,
-                Praxen, Büros, Werkstätten und Vereine – so, dass der laufende Betrieb möglichst wenig gestört wird.
-              </p>
-              <ul class="service-points">
-                <li>Ortsveränderliche Geräte (DIN EN 50678 / 50699)</li>
-                <li>Ortsfeste Anlagen (DIN VDE 0100-600 / 0105-100)</li>
-                <li>Prüfplaketten direkt am Gerät</li>
-                <li>Digitales PDF-Prüfprotokoll für Versicherung &amp; BG</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="service-row">
-            <div class="service-num">02</div>
-            <div class="service-title-col">
-              <h3>Event- &amp; Veranstaltungstechnik</h3>
-              <p class="service-sub">Vermietung, Auf-/Abbau &amp; Betreuung</p>
-            </div>
-            <div class="service-body">
-              <p>
-                Zuverlässige Ton- und Lichttechnik für Vereinsfeste, Firmenfeiern, Hochzeiten und kleinere Bühnen.
-                Auf Wunsch als reine Selbstabholung oder komplett mit Lieferung, Aufbau und technischer Begleitung.
-              </p>
-              <ul class="service-points">
-                <li>PA-Anlagen, Subwoofer, Topteile &amp; Mischpulte</li>
-                <li>Lichttechnik, Traversen &amp; Verkabelung</li>
-                <li>Mobile Stromverteilung für Veranstaltungen</li>
-                <li>Geprüftes, einsatzbereites Material</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="service-row">
-            <div class="service-num">03</div>
-            <div class="service-title-col">
-              <h3>Stromerzeuger &amp; Equipment</h3>
-              <p class="service-sub">Mobile Stromversorgung &amp; Mietgeräte</p>
-            </div>
-            <div class="service-body">
-              <p>
-                Wenn vor Ort kein passender Anschluss liegt: mobile Stromerzeuger, Baustrom- und
-                Anschlussleitungen sowie technisches Zubehör – vollgetankt, geprüft und mit kurzer Einweisung bei Übergabe.
-              </p>
-              <ul class="service-points">
-                <li>Mobile &amp; tragbare Stromerzeuger</li>
-                <li>Geprüfte Außenleitungen (H07RN-F)</li>
-                <li>Flexible Mietdauer ab einem Tag</li>
-                <li>Kurze technische Einweisung bei Übergabe</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="ablauf" class="band-dark">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Ablauf</p>
-          <h2>Unkompliziert von der Anfrage bis zum Protokoll.</h2>
-          <p>Keine langen Formulare und keine versteckten Gebühren – drei klare Schritte.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-item">
-            <div class="step-index">SCHRITT 01</div>
-            <h3>Kurz melden</h3>
-            <p>
-              Per E-Mail oder Anruf kurz durchgeben, worum es geht: grobe Geräteanzahl,
-              gewünschter Mietzeitraum oder Einsatzort im Allgäu.
-            </p>
-          </div>
-          <div class="step-item">
-            <div class="step-index">SCHRITT 02</div>
-            <h3>Fester Termin &amp; klarer Preis</h3>
-            <p>
-              Sie erhalten eine verbindliche Preis- und Terminabsprache. Endpreise ohne
-              Ausweis von Umsatzsteuer (Kleinunternehmer gem. § 19 Abs. 1 UStG).
-            </p>
-          </div>
-          <div class="step-item">
-            <div class="step-index">SCHRITT 03</div>
-            <h3>Saubere Umsetzung</h3>
-            <p>
-              Pünktliche Prüfung bzw. Übergabe vor Ort. Bei DGUV-V3-Prüfungen erhalten Sie
-              alle Prüfprotokolle direkt im Anschluss übersichtlich als PDF.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="kontakt" class="section">
-      <div class="container contact-grid">
-        <div class="about-copy">
-          <p class="eyebrow">Über e2-Dressler</p>
-          <h2>Direkter Ansprechpartner statt anonymer Hotline.</h2>
-          <p>
-            Hinter e2-Dressler stehe ich, Jonathan Dressler – Staatlich geprüfter Techniker mit Sitz in Kaufbeuren.
-            Mir ist wichtig, dass Technik zuverlässig läuft, Prüfungen sauber dokumentiert sind und Absprachen
-            ohne Umwege eingehalten werden.
-          </p>
-          <p>
-            Egal ob kleiner Handwerksbetrieb mit 25 Geräten oder Wochenend-Veranstaltung im Verein:
-            Sie sprechen immer direkt mit demjenigen, der auch vor Ort arbeitet.
-          </p>
-
-          <dl class="facts-list">
-            <div class="facts-row">
-              <dt>Inhaber</dt>
-              <dd>Jonathan Dressler (Staatlich geprüfter Techniker)</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Standort</dt>
-              <dd>Am Geisbichel 9, 87600 Kaufbeuren</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Einsatzgebiet</dt>
-              <dd>Kaufbeuren, Ostallgäu, Unterallgäu &amp; Umgebung</dd>
-            </div>
-            <div class="facts-row">
-              <dt>Kammer</dt>
-              <dd>Handwerkskammer für Schwaben (HWK Schwaben)</dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="contact-panel">
-          <h3>Direkt anfragen</h3>
-          <p>Am schnellsten geht es per E-Mail mit kurzer Info zu Ihrem Anliegen oder direkt telefonisch.</p>
-
-          <div class="contact-channels">
-            <a class="channel-card" href="mailto:info@e2-dressler.de?subject=Anfrage%20e2-Dressler">
-              <span class="channel-label">E-Mail</span>
-              <span class="channel-value">info@e2-dressler.de</span>
-            </a>
-            <a class="channel-card" href="tel:+4915225764767">
-              <span class="channel-label">Telefon</span>
-              <span class="channel-value">+49 1522 5764767</span>
-            </a>
-          </div>
-
-          <p class="contact-note">
-            Termine für Prüfungen und Geräteabholungen erfolgen nach vorheriger Vereinbarung.
-            Antwort in der Regel noch am selben Werktag.
-          </p>
-        </div>
-      </div>
-    </section>
+    <footer>
+      <strong>Impressum (gem. § 5 DDG):</strong> e2-Dressler · Inh. Jonathan Dressler (Staatlich geprüfter Techniker)<br />
+      Am Geisbichel 9 · 87600 Kaufbeuren · USt-IdNr.: DE464701070 · Kleinunternehmer gem. § 19 Abs. 1 UStG
+    </footer>
   </main>
-
-  <footer id="impressum" class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-col">
-          <img class="footer-logo" src="logo-white.svg" alt="e2-Dressler" />
-          <p>
-            Elektro- &amp; Eventtechnik in Kaufbeuren.<br />
-            DGUV V3 Prüfservice · DIN VDE 0100 · Vermietung von Veranstaltungstechnik &amp; Stromerzeugern.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Impressum (gem. § 5 DDG)</h4>
-          <p>
-            e2-Dressler · Inh. Jonathan Dressler<br />
-            Staatlich geprüfter Techniker<br />
-            Am Geisbichel 9 · 87600 Kaufbeuren<br />
-            Tel.: +49 1522 5764767 · E-Mail: info@e2-dressler.de<br />
-            USt-IdNr.: DE464701070 · Kleinunternehmer gem. § 19 Abs. 1 UStG
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Rechtliche Dokumente</h4>
-          <ul class="footer-docs">
-            <li><a href="dokumente/e2-Dressler-AGB.pdf" target="_blank" rel="noopener">AGB &amp; Mietbedingungen (PDF) ↗</a></li>
-            <li><a href="dokumente/e2-Dressler-Widerrufsbelehrung.pdf" target="_blank" rel="noopener">Widerrufsbelehrung (PDF) ↗</a></li>
-            <li><a href="dokumente/e2-Dressler-Datenschutzerklaerung.pdf" target="_blank" rel="noopener">Datenschutzerklärung (PDF) ↗</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 e2-Dressler · Alle Rechte vorbehalten</span>
-        <span>Keine Cookies · Kein Tracking · 100 % lokal gehostete Schriften</span>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
