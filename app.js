@@ -1,16 +1,65 @@
 /* ==========================================================================
-   e2-Dressler — Clean Navigation, View Transitions & Quick Configurators
+   e2-Dressler — Clean Path Routing (No # hashes), View Transitions & Tools
    ========================================================================== */
 
 const PAGE_META = {
-  start: { title: "e2-Dressler — Elektro- & Eventtechnik | Kaufbeuren" },
-  elektrotechnik: { title: "Elektrotechnik — Reparatur, Installation & Prüfung | e2-Dressler" },
-  eventtechnik: { title: "Eventtechnik — Ton & Licht für Feiern | e2-Dressler" },
-  kontakt: { title: "Kontakt — Jonathan Dressler | e2-Dressler Kaufbeuren" }
+  start: {
+    path: "/",
+    title: "e2-Dressler — Elektro- & Eventtechnik | Kaufbeuren"
+  },
+  elektrotechnik: {
+    path: "/elektrotechnik",
+    title: "Elektrotechnik — Reparatur, Installation & Prüfung | e2-Dressler"
+  },
+  eventtechnik: {
+    path: "/eventtechnik",
+    title: "Eventtechnik — Ton & Licht für Feiern | e2-Dressler"
+  },
+  kontakt: {
+    path: "/kontakt",
+    title: "Kontakt — Jonathan Dressler | e2-Dressler Kaufbeuren"
+  }
+};
+
+const ROUTE_ALIASES = {
+  "": "start",
+  "start": "start",
+  "index.html": "start",
+  "elektrotechnik": "elektrotechnik",
+  "elektro": "elektrotechnik",
+  "eventtechnik": "eventtechnik",
+  "event": "eventtechnik",
+  "kontakt": "kontakt"
 };
 
 let currentPage = "start";
 let revealObserver = null;
+
+function detectRoute() {
+  // 1. Check clean pathname first (/elektrotechnik, /eventtechnik, /kontakt)
+  const cleanPath = (window.location.pathname || "/")
+    .replace(/^\/+|\/+$/g, "")
+    .replace(/(?:\/index)?\.html$/i, "")
+    .toLowerCase();
+
+  if (ROUTE_ALIASES[cleanPath] && ROUTE_ALIASES[cleanPath] !== "start") {
+    return ROUTE_ALIASES[cleanPath];
+  }
+
+  // 2. Legacy hash fallback (#eventtechnik -> clean /eventtechnik)
+  if (window.location.hash) {
+    const cleanHash = window.location.hash.replace(/^#+/, "").toLowerCase();
+    if (ROUTE_ALIASES[cleanHash]) {
+      const mapped = ROUTE_ALIASES[cleanHash];
+      try {
+        history.replaceState({ page: mapped }, "", PAGE_META[mapped].path);
+      } catch (_) {}
+      return mapped;
+    }
+  }
+
+  return ROUTE_ALIASES[cleanPath] || "start";
+}
 
 function setPageDOM(target) {
   const key = PAGE_META[target] ? target : "start";
@@ -44,8 +93,9 @@ function navigate(target, ev) {
   const commit = () => {
     setPageDOM(next);
     try {
-      if (window.location.hash !== `#${next}`) {
-        history.pushState({ page: next }, "", `#${next}`);
+      const desiredPath = PAGE_META[next].path;
+      if (window.location.pathname !== desiredPath || window.location.hash) {
+        history.pushState({ page: next }, "", desiredPath);
       }
     } catch (_) {}
   };
@@ -55,18 +105,23 @@ function navigate(target, ev) {
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
     const vt = document.startViewTransition(commit);
-    vt.finished.then(() => {
-      initReveals();
-      handleScroll();
-    }).catch(() => {});
+    vt.finished
+      .then(() => {
+        initReveals();
+        handleScroll();
+      })
+      .catch(() => {});
   } else {
     commit();
   }
 }
 
+function scrollToId(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 window.addEventListener("popstate", () => {
-  const hash = (window.location.hash || "#start").replace("#", "");
-  setPageDOM(hash);
+  setPageDOM(detectRoute());
 });
 
 /* ==========================================================================
@@ -183,7 +238,7 @@ function setElektroMode(mode, scrollToTool = false) {
   updateElektroConfig();
 
   if (scrollToTool) {
-    document.getElementById("elektro-anfrage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToId("elektro-anfrage");
   }
 }
 
@@ -292,6 +347,5 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("DOMContentLoaded", () => {
   updateElektroConfig();
   updateEventConfig();
-  const initial = (window.location.hash || "#start").replace("#", "");
-  setPageDOM(initial);
+  setPageDOM(detectRoute());
 });
