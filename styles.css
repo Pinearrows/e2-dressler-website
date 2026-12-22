@@ -886,8 +886,8 @@ input[type="range"]::-webkit-slider-thumb {
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 18px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(24px, 4.5vw, 56px);
   margin-top: 32px;
 }
 .contact-box {
