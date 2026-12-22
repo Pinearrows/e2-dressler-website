@@ -3,116 +3,1678 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>e2-Dressler · Elektro- &amp; Eventtechnik</title>
+  <title>e2-Dressler — Elektro- &amp; Eventtechnik | Kaufbeuren</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <meta name="description" content="e2-Dressler – DGUV V3 Prüfservice, DIN VDE 0100, Event- &amp; Veranstaltungstechnik sowie Vermietung in Kaufbeuren &amp; Allgäu." />
+  <meta name="description" content="e2-Dressler in Kaufbeuren: DGUV V3 Geräteprüfung, Elektronik- &amp; Gerätereparatur, Elektroinstallation sowie Ton- &amp; Lichttechnik für Feiern und Events im Ostallgäu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --yellow: #FDB709;
-      --dark: #1E2126;
-      --muted: #5A616E;
-      --bg: #F6F7F9;
-      --card: #FFFFFF;
+      --yellow-soft: #FFF4CC;
+      --ink: #1C1F24;
+      --ink-deep: #121519;
+      --ink-card: #191D23;
+      --muted: #555D6B;
+      --muted-dark: #9CA4B2;
+      --paper: #FFFFFF;
+      --paper-alt: #F6F5F2;
+      --line: #E3E5E9;
+      --line-dark: #282D36;
+      --radius: 3px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--dark);
-      min-height: 100vh;
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body.dark-page {
+      background: var(--ink-deep);
+      color: #F4F5F7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ========================================================================
+       SCROLL PROGRESS BAR
+       ======================================================================== */
+    #scroll-progress {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: var(--yellow);
+      z-index: 90;
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* ========================================================================
+       PAGE TRANSITION CURTAIN (echter Seitenwechsel)
+       ======================================================================== */
+    #page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      background: var(--ink-deep);
+      transform: translateY(100%);
+      transition: transform 0.42s var(--ease-out);
     }
-    .card {
-      background: var(--card);
-      max-width: 680px;
-      width: 100%;
-      border-radius: 16px;
-      padding: 44px 36px 36px;
-      box-shadow: 0 14px 40px rgba(18, 22, 28, 0.08);
-      border-top: 5px solid var(--yellow);
-      text-align: center;
+    #page-curtain::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--yellow);
     }
-    .logo {
-      max-width: 400px;
-      width: 100%;
-      height: auto;
-      margin: 0 auto 24px;
+    #page-curtain.enter {
+      transform: translateY(0%);
+      pointer-events: auto;
+    }
+    #page-curtain.leave {
+      transform: translateY(-100%);
+      transition: transform 0.48s var(--ease-out);
+    }
+    .curtain-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease 0.1s, transform 0.25s ease 0.1s;
+    }
+    #page-curtain.enter .curtain-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================================================
+       TOP NAVIGATION (passt sich Hell/Dunkel automatisch an)
+       ======================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(18px, 4vw, 48px);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    body.dark-page .topbar {
+      background: rgba(18, 21, 25, 0.9);
+      border-bottom-color: var(--line-dark);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .brand svg { height: 25px; width: auto; display: block; }
+    .brand .logo-word { fill: #1C1F24; transition: fill 0.3s ease; }
+    .brand .logo-sub { fill: #555D6B; transition: fill 0.3s ease; }
+    body.dark-page .brand .logo-word { fill: #FFFFFF; }
+    body.dark-page .brand .logo-sub { fill: #9CA4B2; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-link {
+      position: relative;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      font: inherit;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    body.dark-page .nav-link { color: var(--muted-dark); }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 2px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    body.dark-page .nav-link:hover, body.dark-page .nav-link.active { color: #FFFFFF; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 17px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 0;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    body.dark-page .nav-cta {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .nav-cta:hover {
+      background: var(--yellow);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+    body.dark-page .nav-cta:hover {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    /* ========================================================================
+       PAGE CONTAINER & SCROLL-REVEAL ANIMATIONS
+       ======================================================================== */
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
       display: block;
     }
-    .badge {
-      display: inline-block;
-      background: #FFF6D6;
-      color: #8A5E00;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
     }
-    h1 {
-      font-size: 1.55rem;
-      line-height: 1.3;
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    [data-reveal][data-delay="1"] { transition-delay: 0.08s; }
+    [data-reveal][data-delay="2"] { transition-delay: 0.16s; }
+    [data-reveal][data-delay="3"] { transition-delay: 0.24s; }
+    [data-reveal][data-delay="4"] { transition-delay: 0.32s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1; transform: none; transition: none; }
+      #page-curtain { display: none; }
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 clamp(18px, 4vw, 48px);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
       margin-bottom: 12px;
     }
-    p.lead {
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 28px;
+    body.dark-page .eyebrow { color: var(--yellow); }
+
+    /* ========================================================================
+       PAGE 1: STARTSEITE — KINO-SPLIT-PORTAL
+       ======================================================================== */
+    .portal-split {
+      display: flex;
+      min-height: calc(100vh - 68px);
+      border-bottom: 1px solid var(--line);
     }
-    .contact {
+    .portal-half {
+      position: relative;
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(32px, 5vw, 60px) clamp(24px, 4.5vw, 56px);
+      cursor: pointer;
+      overflow: hidden;
+      transition: flex-grow 0.55s var(--ease-out);
+    }
+    .portal-split:hover .portal-half { flex-grow: 0.88; }
+    .portal-split .portal-half:hover { flex-grow: 1.12; }
+
+    /* Hintergrundfotos in den Split-Hälften mit feinem Zoom beim Hover */
+    .portal-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.85s var(--ease-out), opacity 0.45s ease;
+      z-index: 0;
+    }
+    .portal-half:hover .portal-bg {
+      transform: scale(1.055);
+    }
+
+    .half-elektro {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border-right: 1px solid var(--line);
+    }
+    .half-elektro .portal-bg {
+      opacity: 0.16;
+      filter: contrast(1.04) saturate(0.85);
+    }
+    .half-elektro:hover .portal-bg { opacity: 0.28; }
+    .half-elektro::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(246, 245, 242, 0.88) 0%, rgba(246, 245, 242, 0.72) 55%, rgba(246, 245, 242, 0.94) 100%);
+      z-index: 1;
+    }
+
+    .half-event {
+      background: var(--ink-deep);
+      color: #FFFFFF;
+    }
+    .half-event .portal-bg {
+      opacity: 0.38;
+      filter: contrast(1.05);
+    }
+    .half-event:hover .portal-bg { opacity: 0.56; }
+    .half-event::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 21, 25, 0.78) 0%, rgba(18, 21, 25, 0.55) 55%, rgba(18, 21, 25, 0.9) 100%);
+      z-index: 1;
+    }
+
+    .portal-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .portal-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .half-elektro .portal-num { color: var(--muted); }
+    .half-event .portal-num { color: #D5DCE6; }
+    .portal-bar {
+      width: 34px;
+      height: 2px;
+      background: var(--yellow);
+      transition: width 0.35s var(--ease-out);
+    }
+    .portal-half:hover .portal-bar { width: 64px; }
+
+    .portal-center {
+      max-width: 470px;
+      margin: 48px 0;
+    }
+    .portal-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.1vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      margin: 0 0 18px;
+    }
+    .portal-desc {
+      font-size: 15.5px;
+      margin: 0 0 28px;
+      max-width: 420px;
+    }
+    .half-elektro .portal-desc { color: #3D4450; }
+    .half-event .portal-desc { color: #D4DAE3; }
+
+    .portal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      border: 0;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .half-elektro .portal-btn {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .half-elektro:hover .portal-btn {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .half-event .portal-btn {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .half-event:hover .portal-btn {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .portal-btn .arr {
+      transition: transform 0.25s var(--ease-out);
+    }
+    .portal-half:hover .portal-btn .arr {
+      transform: translateX(5px);
+    }
+
+    .portal-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding-top: 16px;
+    }
+    .half-elektro .portal-foot {
+      border-top: 1px solid rgba(28, 31, 36, 0.14);
+      color: var(--muted);
+    }
+    .half-event .portal-foot {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: #C2CAD6;
+    }
+
+    /* Startseite unter dem Split-Hero: Marken-Statement */
+    .home-story {
+      padding: clamp(64px, 8vw, 110px) 0;
+      background: var(--paper);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(32px, 5vw, 80px);
+      align-items: center;
+    }
+    .story-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0 0 18px;
+    }
+    .story-p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin: 0 0 26px;
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ========================================================================
+       SUBPAGES HERO (ELEKTROTECHNIK & EVENTTECHNIK)
+       ======================================================================== */
+    .sub-hero {
+      padding: clamp(44px, 6vw, 80px) 0 clamp(48px, 6vw, 76px);
+      border-bottom: 1px solid var(--line);
+    }
+    body.dark-page .sub-hero {
+      border-bottom-color: var(--line-dark);
+    }
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+    body.dark-page .breadcrumb { color: var(--muted-dark); }
+    .breadcrumb:hover { color: var(--yellow); }
+
+    .sub-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+    .sub-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.2vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin: 0 0 18px;
+    }
+    .sub-lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 500px;
+    }
+    body.dark-page .sub-lead { color: #C6CDD8; }
+
+    .hero-photo-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      aspect-ratio: 4 / 3;
+      background: var(--paper-alt);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+    }
+    body.dark-page .hero-photo-wrap {
+      background: var(--ink-card);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      will-change: transform;
+      transform: translateY(-4%);
+    }
+    .photo-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(18, 21, 25, 0.82);
+      color: #F4F5F7;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ========================================================================
+       LEISTUNGEN LISTE (Editorial & Klar)
+       ======================================================================== */
+    .sec-pad {
+      padding: clamp(56px, 7vw, 96px) 0;
+    }
+    .sec-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0 0 36px;
+    }
+
+    .service-list { border-top: 1px solid var(--line); }
+    body.dark-page .service-list { border-top-color: var(--line-dark); }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 64px minmax(200px, 1fr) minmax(260px, 1.4fr) auto;
+      gap: 24px;
+      align-items: start;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+      transition: padding-left 0.25s var(--ease-out);
+    }
+    body.dark-page .service-row { border-bottom-color: var(--line-dark); }
+    .service-row:hover { padding-left: 8px; }
+
+    .srv-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 4px;
+    }
+    body.dark-page .srv-num { color: var(--yellow); }
+    .srv-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0 0 5px;
+      letter-spacing: -0.015em;
+    }
+    .srv-norm {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    body.dark-page .srv-norm { color: var(--muted-dark); }
+    .srv-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    body.dark-page .srv-desc { color: #C4CBD6; }
+    .srv-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper-alt);
+      white-space: nowrap;
+    }
+    body.dark-page .srv-tag {
+      border-color: var(--line-dark);
+      background: var(--ink-card);
+      color: #E8ECF2;
+    }
+
+    /* ========================================================================
+       SCROLL-ANIMIERTER ABLAUF (Linie wächst beim Scrollen mit!)
+       ======================================================================== */
+    .timeline-sec {
+      padding: clamp(56px, 7vw, 96px) 0;
+      background: var(--paper-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    body.dark-page .timeline-sec {
+      background: var(--ink-card);
+      border-color: var(--line-dark);
+    }
+    .timeline-track-wrap {
+      position: relative;
+      height: 3px;
+      background: var(--line);
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    body.dark-page .timeline-track-wrap { background: var(--line-dark); }
+    .timeline-track-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      transition: width 0.2s linear;
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .tl-step {
+      opacity: 0.4;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    }
+    .tl-step.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .tl-k {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    body.dark-page .tl-k { color: var(--yellow); }
+    .tl-t {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .tl-d {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    body.dark-page .tl-d { color: var(--muted-dark); }
+
+    /* ========================================================================
+       INTERAKTIVE TOOLS (DGUV-V3-Rechner & Event-Konfigurator)
+       ======================================================================== */
+    .tool-box {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: clamp(24px, 4vw, 42px);
+      border-radius: var(--radius);
+    }
+    body.dark-page .tool-box {
+      border-color: var(--line-dark);
+      background: var(--ink-card);
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .range-wrap {
+      margin: 20px 0 24px;
+    }
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .range-val {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    body.dark-page .range-val { color: var(--yellow); }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--yellow);
+      height: 6px;
+      cursor: pointer;
+    }
+    .chip-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin-bottom: 28px;
+      gap: 8px;
+      margin: 10px 0 20px;
     }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
+    .chip {
+      padding: 8px 14px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: var(--paper-alt);
+      color: var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    body.dark-page .chip {
+      border-color: var(--line-dark);
+      background: var(--ink-deep);
+      color: #D4DAE3;
+    }
+    .chip.selected {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    body.dark-page .chip.selected {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--ink);
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px 20px;
-      border-radius: 10px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
-    .btn-primary { background: var(--yellow); color: var(--dark); }
-    .btn-secondary { background: var(--dark); color: #FFFFFF; }
-    footer {
-      border-top: 1px solid #E6E9EF;
-      padding-top: 18px;
-      font-size: 0.8rem;
+
+    .tool-summary {
+      padding: 24px;
+      background: var(--paper-alt);
+      border-left: 3px solid var(--yellow);
+    }
+    body.dark-page .tool-summary {
+      background: var(--ink-deep);
+    }
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    body.dark-page .sum-line { border-bottom-color: var(--line-dark); }
+    .sum-line:last-of-type { border-bottom: 0; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 14px;
+      border: 0;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    body.dark-page .btn-primary {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .btn-primary:hover {
+      background: var(--yellow);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+    body.dark-page .btn-primary:hover {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    /* Equipment-Karten (ehrlich für Eventtechnik) */
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .gear-card {
+      padding: 24px;
+      background: var(--ink-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease, transform 0.25s var(--ease-out);
+    }
+    .gear-card:hover {
+      border-color: var(--yellow);
+      transform: translateY(-3px);
+    }
+    .gear-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .gear-t {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+    .gear-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: #C4CBD6;
+    }
+    .gear-list li { margin-bottom: 6px; }
+
+    /* ========================================================================
+       KONTAKT-SEITE
+       ======================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius);
+      transition: border-color 0.18s ease, transform 0.2s var(--ease-out);
+    }
+    .contact-card:hover {
+      border-color: var(--ink);
+      transform: translateY(-3px);
+    }
+    .contact-card.highlight {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .cc-k {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
       color: var(--muted);
-      line-height: 1.6;
+      margin-bottom: 14px;
     }
-    footer strong { color: var(--dark); }
+    .contact-card.highlight .cc-k { color: var(--yellow); }
+    .cc-v {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .cc-d { font-size: 13.5px; color: var(--muted); }
+    .contact-card.highlight .cc-d { color: #C6CDD8; }
+
+    .facts-table { border-top: 1px solid var(--ink); }
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .fact-row span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ========================================================================
+       FOOTER & IMPRESSUM MODAL
+       ======================================================================== */
+    .footer {
+      border-top: 2px solid var(--yellow);
+      background: var(--paper-alt);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    body.dark-page .footer {
+      background: #0D1014;
+      color: var(--muted-dark);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links button, .footer-links a {
+      background: none; border: 0; padding: 0; font: inherit;
+      color: inherit; cursor: pointer;
+    }
+    .footer-links button:hover, .footer-links a:hover {
+      color: var(--yellow);
+      text-decoration: underline;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      color: var(--ink);
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      border-top: 3px solid var(--yellow);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      font-size: 14px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-top h3 { margin: 0; font-family: var(--font-display); font-size: 20px; }
+    .modal-close {
+      background: none; border: 1px solid var(--line);
+      padding: 4px 10px; cursor: pointer; font-size: 14px;
+    }
+
+    /* ========================================================================
+       RESPONSIVE
+       ======================================================================== */
+    @media (max-width: 900px) {
+      .nav-link { display: none; }
+      .portal-split { flex-direction: column; min-height: auto; }
+      .half-elektro { border-right: 0; border-bottom: 1px solid var(--line); }
+      .portal-center { margin: 28px 0; }
+      .story-grid, .sub-hero-grid, .tool-grid, .timeline-grid, .gear-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-row { grid-template-columns: 1fr; gap: 8px; }
+      .srv-tag { justify-self: start; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="logo" src="logo.svg" alt="e2-Dressler – Elektro- &amp; Eventtechnik" />
-    <div class="badge">Website im Aufbau</div>
-    <h1>Elektrotechnik, Prüfservice &amp; Eventtechnik in Kaufbeuren &amp; Allgäu</h1>
-    <p class="lead">
-      DGUV V3 Geräteprüfungen · DIN VDE 0100 · Veranstaltungstechnik &amp; Stromerzeuger-Vermietung.<br />
-      Unsere neue Website entsteht gerade – für Anfragen sind wir selbstverständlich schon erreichbar:
-    </p>
-    <div class="contact">
-      <a class="btn btn-primary" href="mailto:info@e2-dressler.de">info@e2-dressler.de</a>
-      <a class="btn btn-secondary" href="tel:+4915225764767">+49 1522 5764767</a>
-    </div>
-    <footer>
-      <strong>Impressum (gem. § 5 DDG):</strong> e2-Dressler · Inh. Jonathan Dressler (Staatlich geprüfter Techniker)<br />
-      Am Geisbichel 9 · 87600 Kaufbeuren · USt-IdNr.: DE464701070 · Kleinunternehmer gem. § 19 Abs. 1 UStG
-    </footer>
+  <div id="scroll-progress"></div>
+
+  <!-- PAGE TRANSITION CURTAIN -->
+  <div id="page-curtain" aria-hidden="true">
+    <div id="curtain-label" class="curtain-label">e2-DRESSLER</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="topbar">
+    <a class="brand" href="#start" onclick="navigate('start', event)" aria-label="e2-Dressler Startseite">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="128 168 3597 524" aria-hidden="true">
+        <g transform="translate(140.00,180.00) scale(2.500000)" fill="#FDB709">
+          <path d="M 118.00 200.00 L 100.00 200.00 A 100.00 100.00 0 1 1 197.98 120.00 L 56.00 120.00 L 92.00 84.00 L 159.90 84.00 A 62.00 62.00 0 1 0 100.00 162.00 L 156.00 162.00 Z" fill-rule="evenodd"/>
+          <path d="M 162.64 0 L 237.86 0 A 66.00 66.00 0 0 1 284.53 112.67 L 235.20 162.00 L 303.86 162.00 L 303.86 200.00 L 143.46 200.00 L 257.66 85.80 A 28.00 28.00 0 0 0 237.86 38.00 L 200.40 38.00 A 118.00 118.00 0 0 0 162.64 0 Z"/>
+        </g>
+        <rect x="975.65" y="180.00" width="24.00" height="500.00" rx="12.00" fill="#FDB709"/>
+        <g class="logo-word" transform="translate(1075.65,516.00) scale(0.480000,-0.480000)">
+          <path transform="translate(-83.0,0)" d="M401 0C630 0 787 138 787 350C787 562 630 700 401 700H83V0ZM245 567H393C532 567 623 484 623 350C623 216 532 133 393 133H245Z"/>
+          <path transform="translate(737.67,0)" d="M546 225C637 264 690 341 690 446C690 603 573 700 386 700H83V0H245V195H386H394L529 0H703ZM526 446C526 370 476 324 377 324H245V568H377C476 568 526 523 526 446Z"/>
+          <path transform="translate(1474.33,0)" d="M244 292H569V418H244V570H612V700H83V0H625V130H244Z"/>
+          <path transform="translate(2188.0,0)" d="M313 -12C513 -12 610 88 610 205C610 462 203 373 203 502C203 546 240 582 336 582C398 582 465 564 530 527L580 650C515 691 425 712 337 712C138 712 42 613 42 494C42 234 449 324 449 193C449 150 410 118 314 118C230 118 142 148 83 191L28 69C90 21 202 -12 313 -12Z"/>
+          <path transform="translate(2886.67,0)" d="M313 -12C513 -12 610 88 610 205C610 462 203 373 203 502C203 546 240 582 336 582C398 582 465 564 530 527L580 650C515 691 425 712 337 712C138 712 42 613 42 494C42 234 449 324 449 193C449 150 410 118 314 118C230 118 142 148 83 191L28 69C90 21 202 -12 313 -12Z"/>
+          <path transform="translate(3530.33,0)" d="M596 0V132H245V700H83V0Z"/>
+          <path transform="translate(4132.0,0)" d="M244 292H569V418H244V570H612V700H83V0H625V130H244Z"/>
+          <path transform="translate(4790.67,0)" d="M546 225C637 264 690 341 690 446C690 603 573 700 386 700H83V0H245V195H386H394L529 0H703ZM526 446C526 370 476 324 377 324H245V568H377C476 568 526 523 526 446Z"/>
+        </g>
+        <g class="logo-sub" transform="translate(1075.65,680.00) scale(0.120000,-0.120000)">
+          <path transform="translate(-105.0,0)" d="M205 313H556V398H205V613H599V700H105V0H613V87H205Z"/>
+          <path transform="translate(909.67,0)" d="M584 0V87H205V700H105V0Z"/>
+          <path transform="translate(1848.33,0)" d="M205 313H556V398H205V613H599V700H105V0H613V87H205Z"/>
+          <path transform="translate(2863.0,0)" d="M718 0 400 385 699 700H585L205 309V700H105V0H205V181L333 311L601 0Z"/>
+          <path transform="translate(3926.67,0)" d="M343 0V613H583V700H4V613H244V0Z"/>
+          <path transform="translate(4858.33,0)" d="M516 235C614 270 670 348 670 456C670 608 560 700 378 700H105V0H205V213H378C393 213 408 214 422 215L573 0H682ZM205 298V613H375C503 613 570 556 570 456C570 356 503 298 375 298Z"/>
+          <path transform="translate(5930.0,0)" d="M421 -8C634 -8 792 144 792 350C792 556 634 708 421 708C206 708 48 555 48 350C48 145 206 -8 421 -8ZM421 81C264 81 148 195 148 350C148 505 264 619 421 619C576 619 692 505 692 350C692 195 576 81 421 81Z"/>
+          <path transform="translate(7114.67,0)" d="M326 233V316H57V233Z"/>
+          <path transform="translate(8456.0,0)" d="M577 147C605 191 626 245 638 307L561 332C552 283 537 241 518 205L345 377C452 438 494 489 494 560C494 651 426 706 320 706C205 706 131 643 131 549C131 497 152 452 215 389C94 320 45 260 45 174C45 67 148 -8 290 -8C383 -8 463 23 524 82L617 -11L671 53ZM320 636C380 636 413 605 413 559C413 515 383 483 291 431C234 489 220 515 220 551C220 601 257 636 320 636ZM296 72C202 72 139 117 139 184C139 240 170 281 268 336L467 138C422 94 363 72 296 72Z"/>
+          <path transform="translate(10100.33,0)" d="M205 313H556V398H205V613H599V700H105V0H613V87H205Z"/>
+          <path transform="translate(11115.0,0)" d="M359 125 107 700H-1L307 0H406L713 700H613Z"/>
+          <path transform="translate(12171.67,0)" d="M205 313H556V398H205V613H599V700H105V0H613V87H205Z"/>
+          <path transform="translate(13186.33,0)" d="M607 178 187 700H105V0H205V522L625 0H707V700H607Z"/>
+          <path transform="translate(14343.0,0)" d="M343 0V613H583V700H4V613H244V0Z"/>
+          <path transform="translate(15274.67,0)" d="M343 0V613H583V700H4V613H244V0Z"/>
+          <path transform="translate(16206.33,0)" d="M205 313H556V398H205V613H599V700H105V0H613V87H205Z"/>
+          <path transform="translate(17221.0,0)" d="M418 -8C527 -8 621 30 685 102L620 165C566 108 500 81 423 81C265 81 148 195 148 350C148 505 265 619 423 619C500 619 566 593 620 536L685 599C621 671 527 708 419 708C206 708 48 557 48 350C48 143 206 -8 418 -8Z"/>
+          <path transform="translate(18288.67,0)" d="M607 399H205V700H105V0H205V312H607V0H707V700H607Z"/>
+          <path transform="translate(19445.33,0)" d="M607 178 187 700H105V0H205V522L625 0H707V700H607Z"/>
+          <path transform="translate(20602.0,0)" d="M205 0V700H105V0Z"/>
+          <path transform="translate(21256.67,0)" d="M718 0 400 385 699 700H585L205 309V700H105V0H205V181L333 311L601 0Z"/>
+        </g>
+      </svg>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <button class="nav-link active" data-nav="start" onclick="navigate('start')">Start</button>
+      <button class="nav-link" data-nav="elektrotechnik" onclick="navigate('elektrotechnik')">Elektrotechnik</button>
+      <button class="nav-link" data-nav="eventtechnik" onclick="navigate('eventtechnik')">Eventtechnik</button>
+      <button class="nav-cta" onclick="navigate('kontakt')">Kontakt</button>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       SEITE 1: STARTSEITE (SPLIT-PORTAL)
+       ======================================================================== -->
+  <main id="page-start" class="page-view active">
+    <section class="portal-split" aria-label="Bereich wählen">
+      <div class="portal-half half-elektro" onclick="navigate('elektrotechnik')">
+        <div class="portal-bg" style="background-image:url('assets/hero-elektro.jpg')"></div>
+        <div class="portal-content">
+          <div class="portal-num">
+            <span>01 / ELEKTROTECHNIK</span>
+            <span class="portal-bar"></span>
+          </div>
+          <div class="portal-center">
+            <h1 class="portal-title">Prüfung, Reparatur &amp; Elektroservice.</h1>
+            <p class="portal-desc">
+              DGUV V3 Geräteprüfungen für Betriebe, fachgerechte Instandsetzung von Elektro- &amp; Audiogeräten sowie saubere Kleininstallationen.
+            </p>
+            <button class="portal-btn" type="button">
+              Elektrotechnik öffnen <span class="arr">→</span>
+            </button>
+          </div>
+          <div class="portal-foot">
+            <span>DIN VDE 0701-0702 · DGUV V3</span>
+            <span>Kaufbeuren &amp; Ostallgäu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-half half-event" onclick="navigate('eventtechnik')">
+        <div class="portal-bg" style="background-image:url('assets/hero-event.jpg')"></div>
+        <div class="portal-content">
+          <div class="portal-num">
+            <span>02 / EVENTTECHNIK</span>
+            <span class="portal-bar"></span>
+          </div>
+          <div class="portal-center">
+            <h2 class="portal-title">Ton &amp; Licht für Feiern und Events.</h2>
+            <p class="portal-desc">
+              Kompakte, druckvolle PA-Technik und stimmige Lichtstimmung für Hochzeiten, Geburtstage, Vereinsfeste und kleine Firmenevents.
+            </p>
+            <button class="portal-btn" type="button">
+              Eventtechnik öffnen <span class="arr">→</span>
+            </button>
+          </div>
+          <div class="portal-foot">
+            <span>PA · Subwoofer · LED-Licht</span>
+            <span>Aufbau &amp; Betreuung vor Ort</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-story">
+      <div class="container story-grid">
+        <div data-reveal>
+          <div class="eyebrow">ZWEI BEREICHE · EIN ANSPRECHPARTNER</div>
+          <h2 class="story-h2">Technik, die funktioniert – persönlich aus Kaufbeuren.</h2>
+          <p class="story-p">
+            Bei e2-Dressler bekommen Sie keinen anonymen Großbetrieb, sondern direkte, saubere Facharbeit vom staatlich geprüften Techniker. Ob rechtssichere Geräteprüfung im Betrieb oder verlässlicher Sound für Ihre Feier: fair kalkuliert, pünktlich und sauber dokumentiert.
+          </p>
+          <button class="portal-btn" style="background:var(--ink);color:#fff" type="button" onclick="navigate('kontakt')">
+            Direkt Kontakt aufnehmen <span class="arr">→</span>
+          </button>
+        </div>
+        <div data-reveal data-delay="2">
+          <div class="stat-strip">
+            <div>
+              <div class="stat-val" data-count="100" data-suffix="%">100%</div>
+              <div class="stat-lbl">Direkter Kontakt</div>
+            </div>
+            <div>
+              <div class="stat-val">VDE</div>
+              <div class="stat-lbl">Geprüfte Sicherheit</div>
+            </div>
+            <div>
+              <div class="stat-val">OAL</div>
+              <div class="stat-lbl">Kaufbeuren &amp; Region</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ========================================================================
+       SEITE 2: ELEKTROTECHNIK (EIGENE UNTERSEITE, HELL & PRÄZISE)
+       ======================================================================== -->
+  <main id="page-elektrotechnik" class="page-view">
+    <section class="sub-hero">
+      <div class="container">
+        <button class="breadcrumb" type="button" onclick="navigate('start')">← Zurück zur Übersicht</button>
+        <div class="sub-hero-grid">
+          <div data-reveal>
+            <div class="eyebrow">01 / ELEKTROTECHNIK</div>
+            <h1 class="sub-h1">Sichere Geräte. Saubere Arbeit.</h1>
+            <p class="sub-lead">
+              Prüfung ortsveränderlicher Betriebsmittel nach DGUV Vorschrift 3, Reparatur defekter Elektronik statt Neukauf sowie fachgerechte Kleininstallationen im Raum Kaufbeuren.
+            </p>
+            <button class="portal-btn" style="background:var(--ink);color:#fff" type="button" onclick="document.getElementById('dguv-calc').scrollIntoView({behavior:'smooth'})">
+              DGUV V3 unverbindlich anfragen <span class="arr">→</span>
+            </button>
+          </div>
+          <div class="hero-photo-wrap" data-reveal data-delay="1">
+            <img class="parallax-img" src="assets/hero-elektro.jpg" alt="Prüfplatz Elektrotechnik" />
+            <div class="photo-caption">DIN VDE 0701-0702 · Prüfplatz &amp; Instandsetzung</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-pad">
+      <div class="container">
+        <div class="eyebrow" data-reveal>LEISTUNGEN</div>
+        <h2 class="sec-h2" data-reveal data-delay="1">Was ich im Bereich Elektrotechnik mache.</h2>
+        <div class="service-list">
+          <div class="service-row" data-reveal>
+            <div class="srv-num">01</div>
+            <div>
+              <h3 class="srv-name">DGUV V3 Geräteprüfung</h3>
+              <div class="srv-norm">DIN VDE 0701-0702 · DIN EN 50678 &amp; 50699</div>
+            </div>
+            <p class="srv-desc">
+              Wiederkehrende Prüfung ortsveränderlicher Arbeitsmittel für Büros, Praxen, Werkstätten, Friseure, Gastronomie und Vereine – gern auch nach Feierabend oder am Wochenende ohne Betriebsunterbrechung.
+            </p>
+            <span class="srv-tag">inkl. PDF-Protokoll &amp; Plakette</span>
+          </div>
+          <div class="service-row" data-reveal data-delay="1">
+            <div class="srv-num">02</div>
+            <div>
+              <h3 class="srv-name">Elektronik- &amp; Gerätereparatur</h3>
+              <div class="srv-norm">Fehlersuche · Instandsetzung · VDE 0701</div>
+            </div>
+            <p class="srv-desc">
+              Reparatur statt Wegwerfen: Fehlerdiagnose und Instandsetzung von Haushaltsgeräten (z. B. Backofen-Heizelement), Audio- &amp; Eventtechnik (Subwoofer, Endstufen) sowie Elektrowerkzeugen inkl. Sicherheitsprüfung.
+            </p>
+            <span class="srv-tag">inkl. Sicherheitsprüfung</span>
+          </div>
+          <div class="service-row" data-reveal data-delay="2">
+            <div class="srv-num">03</div>
+            <div>
+              <h3 class="srv-name">Elektro-Kleininstallationen</h3>
+              <div class="srv-norm">Wohnung · Haus · Werkstatt</div>
+            </div>
+            <p class="srv-desc">
+              Austausch von Steckdosen und Schaltern, Anschluss von Leuchten sowie kleinere Anpassungen im Raum Kaufbeuren und Ostallgäu – sauber, pünktlich und ordentlich dokumentiert.
+            </p>
+            <span class="srv-tag">Kaufbeuren &amp; Ostallgäu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLL-ANIMIERTE PROZESS-LINIE -->
+    <section class="timeline-sec" data-timeline>
+      <div class="container">
+        <div class="eyebrow" data-reveal>ABLAUF</div>
+        <h2 class="sec-h2" data-reveal data-delay="1">In 3 Schritten zum rechtssicheren Protokoll.</h2>
+        <div class="timeline-track-wrap">
+          <div class="timeline-track-fill"></div>
+        </div>
+        <div class="timeline-grid">
+          <div class="tl-step" data-tl-step="0">
+            <div class="tl-k">01 · ANFRAGE</div>
+            <h3 class="tl-t">Kurz melden</h3>
+            <p class="tl-d">Ungefähre Geräteanzahl oder Fehlerbild per WhatsApp oder E-Mail durchgeben – Antwort meist noch am selben Tag.</p>
+          </div>
+          <div class="tl-step" data-tl-step="1">
+            <div class="tl-k">02 · DURCHFÜHRUNG</div>
+            <h3 class="tl-t">Prüfung vor Ort</h3>
+            <p class="tl-d">Sichtprüfung, Messung (R_PE, R_ISO, Ableitstrom) und Funktionskontrolle mit geeichtem Prüfgerät – ohne Chaos im Betrieb.</p>
+          </div>
+          <div class="tl-step" data-tl-step="2">
+            <div class="tl-k">03 · DOKUMENTATION</div>
+            <h3 class="tl-t">Plakette &amp; PDF-Protokoll</h3>
+            <p class="tl-d">Jedes geprüfte Gerät erhält eine Prüfplakette und Sie bekommen alle Prüfprotokolle sauber als PDF für Berufsgenossenschaft &amp; Versicherung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAKTIVER DGUV-V3 SCHNELL-CHECK -->
+    <section id="dguv-calc" class="sec-pad">
+      <div class="container">
+        <div class="tool-box" data-reveal>
+          <div class="tool-grid">
+            <div>
+              <div class="eyebrow">SCHNELL-ANFRAGE · DGUV V3</div>
+              <h2 class="sec-h2" style="margin-bottom:10px">Wie viele Geräte möchten Sie prüfen lassen?</h2>
+              <p class="srv-desc">Schieben Sie den Regler grob auf Ihre Anzahl – Sie sehen sofort den ungefähren Zeitbedarf und können direkt anfragen.</p>
+
+              <div class="range-wrap">
+                <div class="range-head">
+                  <span style="font-size:13.5px;color:var(--muted)">Geschätzte Geräteanzahl</span>
+                  <span id="dguv-count-val" class="range-val">25 Geräte</span>
+                </div>
+                <input id="dguv-range" type="range" min="5" max="150" step="5" value="25" oninput="updateDguvCalc()" />
+              </div>
+
+              <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Wunschzeitraum:</div>
+              <div class="chip-group" id="dguv-time-chips">
+                <button type="button" class="chip selected" data-val="Werktags tagsüber" onclick="pickChip(this,'dguv-time-chips');updateDguvCalc()">Werktags tagsüber</button>
+                <button type="button" class="chip" data-val="Nach Feierabend" onclick="pickChip(this,'dguv-time-chips');updateDguvCalc()">Nach Feierabend</button>
+                <button type="button" class="chip" data-val="Am Wochenende" onclick="pickChip(this,'dguv-time-chips');updateDguvCalc()">Am Wochenende</button>
+              </div>
+            </div>
+
+            <div class="tool-summary">
+              <div class="eyebrow" style="margin-bottom:14px">IHRE ÜBERSICHT</div>
+              <div class="sum-line"><span>Umfang</span><strong id="sum-dguv-qty">ca. 25 Geräte</strong></div>
+              <div class="sum-line"><span>Zeitbedarf vor Ort</span><strong id="sum-dguv-time">ca. 1,5 – 2 Stunden</strong></div>
+              <div class="sum-line"><span>Wunschzeit</span><strong id="sum-dguv-slot">Werktags tagsüber</strong></div>
+              <div class="sum-line"><span>Inklusive</span><strong>PDF-Protokolle &amp; Plaketten</strong></div>
+              <a id="dguv-wa-link" class="btn-primary" href="#" target="_blank" rel="noopener">Per WhatsApp unverbindlich anfragen →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SEITE 3: EVENTTECHNIK (EIGENE UNTERSEITE, DUNKEL & EHRLICH)
+       ======================================================================== -->
+  <main id="page-eventtechnik" class="page-view">
+    <section class="sub-hero">
+      <div class="container">
+        <button class="breadcrumb" type="button" onclick="navigate('start')">← Zurück zur Übersicht</button>
+        <div class="sub-hero-grid">
+          <div data-reveal>
+            <div class="eyebrow">02 / EVENTTECHNIK</div>
+            <h1 class="sub-h1">Ehrlicher Sound &amp; starkes Licht für Ihre Feier.</h1>
+            <p class="sub-lead">
+              Kompakte, professionelle Ton- und Lichttechnik ohne unnötigen Overkill – ideal für Hochzeiten, Geburtstage, Vereinsfeste und kleine bis mittlere Firmenevents bis ca. 120 Gäste.
+            </p>
+            <button class="portal-btn" style="background:var(--yellow);color:var(--ink)" type="button" onclick="document.getElementById('event-calc').scrollIntoView({behavior:'smooth'})">
+              Setup für Ihr Event anfragen <span class="arr">→</span>
+            </button>
+          </div>
+          <div class="hero-photo-wrap" data-reveal data-delay="1">
+            <img class="parallax-img" src="assets/hero-event.jpg" alt="Kompaktes Eventtechnik Setup" />
+            <div class="photo-caption">Kompaktes PA- &amp; LED-Licht-Setup · Kaufbeuren &amp; Ostallgäu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EHRLICHE EQUIPMENT-ÜBERSICHT -->
+    <section class="sec-pad">
+      <div class="container">
+        <div class="eyebrow" data-reveal>MEINE TECHNIK</div>
+        <h2 class="sec-h2" data-reveal data-delay="1">Kompakt, sauber verkabelt und sofort startklar.</h2>
+        <div class="gear-grid">
+          <div class="gear-card" data-reveal>
+            <div class="gear-k">01 · TON &amp; PA</div>
+            <h3 class="gear-t">Klarer Klang &amp; satter Bass</h3>
+            <ul class="gear-list">
+              <li><strong>2× PL-Audio Gala 28</strong> Topteile auf sauberen Stativen</li>
+              <li><strong>15&quot; Plansound Subwoofer</strong> für druckvollen Bass</li>
+              <li>Ideal für Sprache, DJ und Partymusik bis ca. 100–120 Personen</li>
+            </ul>
+          </div>
+          <div class="gear-card" data-reveal data-delay="1">
+            <div class="gear-k">02 · LICHT &amp; EFFEKTE</div>
+            <h3 class="gear-t">Stimmige Tanzflächen-Beleuchtung</h3>
+            <ul class="gear-list">
+              <li><strong>4× LED Mini-Movingheads</strong> für dynamische Lichtstrahlen</li>
+              <li><strong>2× LED Derbys</strong> für lebendige Party-Effekte</li>
+              <li>Sauber montiert auf kompakter Licht-Traverse / Stativ</li>
+            </ul>
+          </div>
+          <div class="gear-card" data-reveal data-delay="2">
+            <div class="gear-k">03 · SERVICE &amp; SICHERHEIT</div>
+            <h3 class="gear-t">Aufbau, Einweisung &amp; VDE</h3>
+            <ul class="gear-list">
+              <li>Auf- und Abbau im Raum Kaufbeuren &amp; Ostallgäu</li>
+              <li>Einfache Bedienung (Handy/Laptop/DJ-Pult anstecken &amp; los)</li>
+              <li>Alle Geräte und Kabel regelmäßig nach <strong>DGUV V3</strong> geprüft</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLL-ANIMIERTE PROZESS-LINIE (EVENT) -->
+    <section class="timeline-sec" data-timeline>
+      <div class="container">
+        <div class="eyebrow" data-reveal>SO LÄUFT'S AB</div>
+        <h2 class="sec-h2" data-reveal data-delay="1">Kein Technik-Stress am Tag Ihrer Feier.</h2>
+        <div class="timeline-track-wrap">
+          <div class="timeline-track-fill"></div>
+        </div>
+        <div class="timeline-grid">
+          <div class="tl-step" data-tl-step="0">
+            <div class="tl-k">01 · KURZ ABSTIMMEN</div>
+            <h3 class="tl-t">Anlass &amp; Raum klären</h3>
+            <p class="tl-d">Sie sagen mir Datum, Location und Gästezahl – ich sage Ihnen ehrlich, was perfekt passt (und was Sie sich sparen können).</p>
+          </div>
+          <div class="tl-step" data-tl-step="1">
+            <div class="tl-k">02 · AUFBAU &amp; CHECK</div>
+            <h3 class="tl-t">Pünktlich &amp; ordentlich</h3>
+            <p class="tl-d">Sauberer Aufbau ohne Stolperfallen, kurzer Sound- &amp; Lichtcheck und eine verständliche Einweisung vor Ort.</p>
+          </div>
+          <div class="tl-step" data-tl-step="2">
+            <div class="tl-k">03 · FEIERN &amp; ABBAU</div>
+            <h3 class="tl-t">Entspannt genießen</h3>
+            <p class="tl-d">Sie feiern entspannt – nach der Veranstaltung hole ich die Technik wie vereinbart wieder ab.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAKTIVER EVENT-KONFIGURATOR -->
+    <section id="event-calc" class="sec-pad">
+      <div class="container">
+        <div class="tool-box" data-reveal>
+          <div class="tool-grid">
+            <div>
+              <div class="eyebrow">EVENT-ANFRAGE ZUSAMMENSTELLEN</div>
+              <h2 class="sec-h2" style="margin-bottom:10px">Was planen Sie?</h2>
+              <p class="srv-desc" style="margin-bottom:20px">Einfach kurz anklicken – daraus entsteht direkt eine fertige Anfrage für WhatsApp.</p>
+
+              <div style="font-size:13px;color:var(--muted-dark);margin-bottom:6px">Anlass:</div>
+              <div class="chip-group" id="ev-type-chips">
+                <button type="button" class="chip selected" data-val="Geburtstag / Party" onclick="pickChip(this,'ev-type-chips');updateEventCalc()">Geburtstag / Party</button>
+                <button type="button" class="chip" data-val="Hochzeit" onclick="pickChip(this,'ev-type-chips');updateEventCalc()">Hochzeit</button>
+                <button type="button" class="chip" data-val="Vereinsfest" onclick="pickChip(this,'ev-type-chips');updateEventCalc()">Vereinsfest</button>
+                <button type="button" class="chip" data-val="Firmenevent" onclick="pickChip(this,'ev-type-chips');updateEventCalc()">Firmenevent</button>
+              </div>
+
+              <div style="font-size:13px;color:var(--muted-dark);margin-bottom:6px">Gewünschte Technik:</div>
+              <div class="chip-group" id="ev-pack-chips">
+                <button type="button" class="chip selected" data-val="Komplett (Ton + Licht)" onclick="pickChip(this,'ev-pack-chips');updateEventCalc()">Komplett (Ton + Licht)</button>
+                <button type="button" class="chip" data-val="Nur Tonanlage (PA + Sub)" onclick="pickChip(this,'ev-pack-chips');updateEventCalc()">Nur Tonanlage</button>
+                <button type="button" class="chip" data-val="Nur Lichttechnik" onclick="pickChip(this,'ev-pack-chips');updateEventCalc()">Nur Licht</button>
+              </div>
+
+              <div style="font-size:13px;color:var(--muted-dark);margin-bottom:6px">Service:</div>
+              <div class="chip-group" id="ev-srv-chips">
+                <button type="button" class="chip selected" data-val="Inkl. Lieferung & Aufbau" onclick="pickChip(this,'ev-srv-chips');updateEventCalc()">Mit Lieferung &amp; Aufbau</button>
+                <button type="button" class="chip" data-val="Selbstabholung in Kaufbeuren" onclick="pickChip(this,'ev-srv-chips');updateEventCalc()">Selbstabholung</button>
+              </div>
+            </div>
+
+            <div class="tool-summary">
+              <div class="eyebrow" style="margin-bottom:14px">IHR GEWÄHLTES SETUP</div>
+              <div class="sum-line"><span>Anlass</span><strong id="sum-ev-type">Geburtstag / Party</strong></div>
+              <div class="sum-line"><span>Technik</span><strong id="sum-ev-pack">Komplett (Ton + Licht)</strong></div>
+              <div class="sum-line"><span>Service</span><strong id="sum-ev-srv">Inkl. Lieferung &amp; Aufbau</strong></div>
+              <div class="sum-line"><span>Empfohlen für</span><strong>ca. 30 – 120 Gäste</strong></div>
+              <a id="ev-wa-link" class="btn-primary" href="#" target="_blank" rel="noopener">Termin &amp; Preis per WhatsApp anfragen →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SEITE 4: KONTAKT & ÜBER MICH
+       ======================================================================== -->
+  <main id="page-kontakt" class="page-view">
+    <section class="sub-hero">
+      <div class="container">
+        <button class="breadcrumb" type="button" onclick="navigate('start')">← Zurück zur Übersicht</button>
+        <div class="story-grid">
+          <div data-reveal>
+            <div class="eyebrow">KONTAKT &amp; ÜBER MICH</div>
+            <h1 class="sub-h1">Direkt sprechen statt Formular ausfüllen.</h1>
+            <p class="sub-lead">
+              Ich bin Jonathan Dressler, staatlich geprüfter Techniker für Elektrotechnik aus Kaufbeuren. Schreiben Sie mir einfach kurz per WhatsApp oder E-Mail – ich melde mich zuverlässig zurück.
+            </p>
+          </div>
+          <div class="facts-table" data-reveal data-delay="1">
+            <div class="fact-row"><span>Inhaber</span><strong>Jonathan Dressler</strong></div>
+            <div class="fact-row"><span>Qualifikation</span><strong>Staatl. gepr. Techniker</strong></div>
+            <div class="fact-row"><span>Standort</span><strong>Am Geisbichel 9 · 87600 Kaufbeuren</strong></div>
+            <div class="fact-row"><span>Einsatzgebiet</span><strong>Kaufbeuren &amp; Ostallgäu</strong></div>
+          </div>
+        </div>
+
+        <div class="contact-grid" data-reveal data-delay="2">
+          <a class="contact-card highlight" href="https://wa.me/4915225764767" target="_blank" rel="noopener">
+            <div>
+              <div class="cc-k">Am schnellsten · WhatsApp</div>
+              <div class="cc-v">+49 1522 5764767</div>
+            </div>
+            <div class="cc-d">Gerne direkt mit Foto oder kurzer Info schreiben →</div>
+          </a>
+          <a class="contact-card" href="mailto:info@e2-dressler.de">
+            <div>
+              <div class="cc-k">E-Mail</div>
+              <div class="cc-v">info@e2-dressler.de</div>
+            </div>
+            <div class="cc-d">Für Angebote, Gerätelisten oder Event-Termine →</div>
+          </a>
+          <a class="contact-card" href="tel:+4915225764767">
+            <div>
+              <div class="cc-k">Telefon</div>
+              <div class="cc-v">+49 1522 5764767</div>
+            </div>
+            <div class="cc-d">Direkter Rückruf meist noch am selben Tag →</div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>e2-Dressler</strong> · Inh. Jonathan Dressler · Am Geisbichel 9 · 87600 Kaufbeuren</div>
+      <div class="footer-links">
+        <button type="button" onclick="openImpressum()">Impressum</button>
+        <a href="dokumente/e2-Dressler-Datenschutzerklaerung.pdf" target="_blank">Datenschutz (PDF)</a>
+        <a href="dokumente/e2-Dressler-AGB.pdf" target="_blank">AGB (PDF)</a>
+        <a href="dokumente/e2-Dressler-Widerrufsbelehrung.pdf" target="_blank">Widerruf (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IMPRESSUM MODAL -->
+  <div id="imp-modal" class="modal-bg" onclick="if(event.target===this) closeImpressum()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Impressum</h3>
+        <button class="modal-close" type="button" onclick="closeImpressum()">✕</button>
+      </div>
+      <p>
+        <strong>e2-Dressler – Elektro- &amp; Eventtechnik</strong><br />
+        Inhaber: Jonathan Dressler<br />
+        Am Geisbichel 9<br />
+        87600 Kaufbeuren
+      </p>
+      <p>
+        Telefon: +49 1522 5764767<br />
+        E-Mail: info@e2-dressler.de
+      </p>
+      <p style="color:#555D6B;font-size:13px">
+        USt-IdNr.: DE464701070<br />
+        Kleinunternehmer gemäß § 19 Abs. 1 UStG.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = {
+      start: { label: "e2-DRESSLER", dark: false },
+      elektrotechnik: { label: "01 / ELEKTROTECHNIK", dark: false },
+      eventtechnik: { label: "02 / EVENTTECHNIK", dark: true },
+      kontakt: { label: "KONTAKT · KAUFBEUREN", dark: false }
+    };
+
+    let currentPage = "start";
+    let isTransitioning = false;
+
+    function applyPage(name) {
+      const key = PAGES[name] ? name : "start";
+      currentPage = key;
+      document.body.classList.toggle("dark-page", PAGES[key].dark);
+
+      document.querySelectorAll(".page-view").forEach((el) => {
+        el.classList.toggle("active", el.id === "page-" + key);
+      });
+      document.querySelectorAll(".nav-link").forEach((b) => {
+        b.classList.toggle("active", b.dataset.nav === key);
+      });
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+      setupReveals();
+      onScrollEffects();
+    }
+
+    function navigate(name, ev) {
+      if (ev) ev.preventDefault();
+      const target = PAGES[name] ? name : "start";
+      if (target === currentPage || isTransitioning) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      isTransitioning = true;
+      const curtain = document.getElementById("page-curtain");
+      const lbl = document.getElementById("curtain-label");
+      lbl.textContent = PAGES[target].label;
+
+      curtain.classList.remove("leave");
+      curtain.classList.add("enter");
+
+      setTimeout(() => {
+        try {
+          applyPage(target);
+          if (window.location.hash !== "#" + target) {
+            history.pushState({ page: target }, "", "#" + target);
+          }
+        } catch (e) {
+          // Ignore history/scroll errors
+        } finally {
+          curtain.classList.remove("enter");
+          curtain.classList.add("leave");
+          setTimeout(() => {
+            curtain.classList.remove("leave");
+            isTransitioning = false;
+          }, 460);
+        }
+      }, 360);
+    }
+
+    window.addEventListener("popstate", () => {
+      const h = (window.location.hash || "#start").replace("#", "");
+      applyPage(h);
+    });
+
+    // Scroll-Reveals per IntersectionObserver + sofortige Viewport-Prüfung
+    let revealObserver = null;
+    function revealInViewport() {
+      const activePage = document.querySelector(".page-view.active");
+      if (!activePage) return;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      activePage.querySelectorAll("[data-reveal]:not(.is-visible)").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
+    function setupReveals() {
+      if (revealObserver) revealObserver.disconnect();
+      const activePage = document.querySelector(".page-view.active");
+      if (!activePage) return;
+      const els = activePage.querySelectorAll("[data-reveal]");
+      els.forEach((el) => el.classList.remove("is-visible"));
+
+      if ("IntersectionObserver" in window) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+        els.forEach((el) => revealObserver.observe(el));
+      }
+
+      requestAnimationFrame(revealInViewport);
+      setTimeout(revealInViewport, 120);
+    }
+
+    // Scroll-Progress + Parallax + Scroll-linked Timeline Fill
+    let ticking = false;
+    function onScrollEffects() {
+      revealInViewport();
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      document.getElementById("scroll-progress").style.width = pct + "%";
+
+      const activePage = document.querySelector(".page-view.active");
+      if (!activePage) return;
+
+      // Subtiler Bild-Parallax im Hero
+      activePage.querySelectorAll(".parallax-img").forEach((img) => {
+        const rect = img.parentElement.getBoundingClientRect();
+        const progress = Math.max(-1, Math.min(1, rect.top / window.innerHeight));
+        img.style.transform = `translateY(${(-4 + progress * 8).toFixed(2)}%)`;
+      });
+
+      // Scroll-verknüpfte Prozess-Linie & Schritte
+      activePage.querySelectorAll("[data-timeline]").forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = Math.max(0, Math.min(1, (vh * 0.78 - rect.top) / (vh * 0.55)));
+        const fill = sec.querySelector(".timeline-track-fill");
+        if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+        sec.querySelectorAll(".tl-step").forEach((st, idx) => {
+          st.classList.toggle("active", p >= idx * 0.28 + 0.08);
+        });
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          onScrollEffects();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    // Interaktive Chips
+    function pickChip(btn, groupId) {
+      document.querySelectorAll(`#${groupId} .chip`).forEach((c) => c.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+    function getChipVal(groupId) {
+      const sel = document.querySelector(`#${groupId} .chip.selected`);
+      return sel ? sel.dataset.val : "";
+    }
+
+    // DGUV V3 Rechner
+    function updateDguvCalc() {
+      const n = Number(document.getElementById("dguv-range").value || 25);
+      const slot = getChipVal("dguv-time-chips") || "Werktags tagsüber";
+      document.getElementById("dguv-count-val").textContent = `${n} Geräte`;
+      document.getElementById("sum-dguv-qty").textContent = `ca. ${n} Geräte`;
+      document.getElementById("sum-dguv-slot").textContent = slot;
+
+      const mins = Math.round(n * 4);
+      let timeTxt = "ca. 30 – 60 Min.";
+      if (mins > 60 && mins <= 150) timeTxt = "ca. 1,5 – 2,5 Stunden";
+      else if (mins > 150 && mins <= 300) timeTxt = "ca. 3 – 5 Stunden (halber Tag)";
+      else if (mins > 300) timeTxt = "ca. 1 Arbeitstag";
+      document.getElementById("sum-dguv-time").textContent = timeTxt;
+
+      const msg = `Hallo Jonathan, ich interessiere mich für eine DGUV V3 Geräteprüfung für ca. ${n} Geräte (${slot}). Kannst du mir kurz ein unverbindliches Angebot machen?`;
+      document.getElementById("dguv-wa-link").href = `https://wa.me/4915225764767?text=${encodeURIComponent(msg)}`;
+    }
+
+    // Event Konfigurator
+    function updateEventCalc() {
+      const type = getChipVal("ev-type-chips");
+      const pack = getChipVal("ev-pack-chips");
+      const srv = getChipVal("ev-srv-chips");
+      document.getElementById("sum-ev-type").textContent = type;
+      document.getElementById("sum-ev-pack").textContent = pack;
+      document.getElementById("sum-ev-srv").textContent = srv;
+
+      const msg = `Hallo Jonathan, ich plane ein Event (${type}) und interessiere mich für: ${pack} (${srv}). Hast du noch Kapazität?`;
+      document.getElementById("ev-wa-link").href = `https://wa.me/4915225764767?text=${encodeURIComponent(msg)}`;
+    }
+
+    function openImpressum() { document.getElementById("imp-modal").classList.add("open"); }
+    function closeImpressum() { document.getElementById("imp-modal").classList.remove("open"); }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeImpressum(); });
+
+    // Init
+    updateDguvCalc();
+    updateEventCalc();
+    const initHash = (window.location.hash || "#start").replace("#", "");
+    applyPage(initHash);
+  </script>
 </body>
 </html>
