@@ -2,21 +2,21 @@
 <html lang="de">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>e2-Dressler — Elektro- &amp; Eventtechnik | Kaufbeuren</title>
-  <meta name="description" content="e2-Dressler in Kaufbeuren: Elektronik- &amp; Gerätereparatur, Elektroinstallation, DGUV V3 Prüfservice sowie kompakte Ton- &amp; Lichttechnik für Feiern und Events im Ostallgäu." />
+  <meta name="description" content="e2-Dressler in Kaufbeuren: Gerätereparatur, Elektroinstallation und Geräteprüfung sowie Ton- &amp; Lichttechnik für Feiern im Ostallgäu." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div id="scroll-bar" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       STICKY GLASS HEADER + SEGMENTED PILL NAVIGATION
+       SLIM STICKY HEADER (DESKTOP NAV + CTA)
        ======================================================================== -->
   <header class="site-header">
     <div class="header-inner">
@@ -63,111 +63,89 @@
         </svg>
       </a>
 
-      <nav class="nav-pill-bar" aria-label="Hauptnavigation">
-        <button id="nav-btn-start" class="nav-tab active" data-nav="start" type="button" onclick="navigate('start')">Übersicht</button>
-        <button id="nav-btn-elektro" class="nav-tab" data-nav="elektrotechnik" type="button" onclick="navigate('elektrotechnik')">Elektrotechnik</button>
-        <button id="nav-btn-event" class="nav-tab" data-nav="eventtechnik" type="button" onclick="navigate('eventtechnik')">Eventtechnik</button>
-        <button id="nav-btn-kontakt" class="nav-tab" data-nav="kontakt" type="button" onclick="navigate('kontakt')">Über mich</button>
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <button id="nav-start" class="nav-tab active" data-nav="start" type="button" onclick="navigate('start')">Start</button>
+        <button id="nav-elektro" class="nav-tab" data-nav="elektrotechnik" type="button" onclick="navigate('elektrotechnik')">Elektrotechnik</button>
+        <button id="nav-event" class="nav-tab" data-nav="eventtechnik" type="button" onclick="navigate('eventtechnik')">Eventtechnik</button>
+        <button id="nav-kontakt" class="nav-tab" data-nav="kontakt" type="button" onclick="navigate('kontakt')">Kontakt</button>
       </nav>
 
-      <button id="header-contact-cta" class="header-cta" type="button" onclick="navigate('kontakt')">
+      <button id="top-cta-btn" class="header-cta" type="button" onclick="navigate('kontakt')">
         Anfragen <span>→</span>
       </button>
     </div>
   </header>
 
+  <!-- MOBILE FLOATING THUMB NAVIGATION -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button id="dock-start" class="dock-btn active" data-nav="start" type="button" onclick="navigate('start')">Start</button>
+    <button id="dock-elektro" class="dock-btn" data-nav="elektrotechnik" type="button" onclick="navigate('elektrotechnik')">Elektro</button>
+    <button id="dock-event" class="dock-btn" data-nav="eventtechnik" type="button" onclick="navigate('eventtechnik')">Event</button>
+    <button id="dock-kontakt" class="dock-btn" data-nav="kontakt" type="button" onclick="navigate('kontakt')">Kontakt</button>
+  </nav>
+
   <div class="page-wrapper">
     <!-- ======================================================================
-         PAGE 1: STARTSEITE — HELL & DUNKEL SPLIT-SHOWCASE
+         SEITE 1: STARTSEITE (HELL & DUNKEL SPLIT)
          ====================================================================== -->
     <main id="page-start" class="page-view active">
-      <section class="split-showcase" aria-label="Fachbereich wählen">
+      <section class="split-wrap" aria-label="Bereich wählen">
         <div class="split-grid">
-          <!-- LEFT: HELL — ELEKTROTECHNIK -->
-          <article id="portal-card-elektro" class="split-panel split-light" onclick="navigate('elektrotechnik')" tabindex="0" role="button" onkeydown="if(event.key==='Enter') navigate('elektrotechnik')">
-            <div class="split-top">
-              <span class="split-index">01 / Elektrotechnik</span>
-              <span class="split-arrow-circle" aria-hidden="true">↗</span>
-            </div>
-
-            <div class="split-media">
-              <img src="assets/elektro-reparatur.jpg" alt="Elektronik-Reparatur, Installation und Messtechnik" />
-            </div>
-
-            <div class="split-body">
-              <h1 class="split-title">Reparatur, Installation &amp; Elektrotechnik.</h1>
-              <p class="split-desc">
-                Instandsetzung defekter Elektronik &amp; Audiogeräte, saubere Elektroinstallationen in Haus &amp; Gewerbe sowie rechtssichere VDE-Prüfungen.
+          <!-- HELL: ELEKTROTECHNIK -->
+          <article id="card-open-elektro" class="split-card split-light" onclick="navigate('elektrotechnik')" tabindex="0" role="button" onkeydown="if(event.key==='Enter') navigate('elektrotechnik')">
+            <div>
+              <div class="split-head">
+                <span class="split-label">Elektrotechnik</span>
+                <span class="split-orb" aria-hidden="true">↗</span>
+              </div>
+              <div class="split-photo">
+                <img src="assets/elektro-reparatur.jpg" alt="Elektronik-Reparatur und Installation" />
+              </div>
+              <h1 class="split-title">Reparatur, Installation &amp; Prüfservice.</h1>
+              <p class="split-text">
+                Defekte Geräte reparieren statt wegwerfen, saubere Elektroarbeiten im Haus sowie Geräteprüfungen für Betriebe.
               </p>
-              <div class="split-tags">
-                <span class="split-tag">Geräte- &amp; Audio-Reparatur</span>
-                <span class="split-tag">Elektroinstallation</span>
-                <span class="split-tag">DGUV V3 / DIN VDE</span>
-              </div>
-              <div class="split-cta-row">
-                <span class="split-cta-label">Bereich Elektrotechnik öffnen <span class="arr">→</span></span>
-                <span class="split-meta">Kaufbeuren &amp; OAL</span>
-              </div>
+            </div>
+            <div class="split-link">
+              Elektrotechnik ansehen <span class="arr">→</span>
             </div>
           </article>
 
-          <!-- RIGHT: DUNKEL — EVENTTECHNIK -->
-          <article id="portal-card-event" class="split-panel split-dark" onclick="navigate('eventtechnik')" tabindex="0" role="button" onkeydown="if(event.key==='Enter') navigate('eventtechnik')">
-            <div class="split-top">
-              <span class="split-index">02 / Eventtechnik</span>
-              <span class="split-arrow-circle" aria-hidden="true">↗</span>
-            </div>
-
-            <div class="split-media">
-              <img src="assets/hero-event.jpg" alt="Kompaktes PA- und LED-Licht-Setup für Feiern" />
-            </div>
-
-            <div class="split-body">
+          <!-- DUNKEL: EVENTTECHNIK -->
+          <article id="card-open-event" class="split-card split-dark" onclick="navigate('eventtechnik')" tabindex="0" role="button" onkeydown="if(event.key==='Enter') navigate('eventtechnik')">
+            <div>
+              <div class="split-head">
+                <span class="split-label">Eventtechnik</span>
+                <span class="split-orb" aria-hidden="true">↗</span>
+              </div>
+              <div class="split-photo">
+                <img src="assets/hero-event.jpg" alt="Ton- und Lichtanlage für Feiern" />
+              </div>
               <h2 class="split-title">Ton &amp; Licht für Feiern und Events.</h2>
-              <p class="split-desc">
-                Druckvoller 2.1-PA-Sound und stimmige LED-Lichttechnik für Hochzeiten, Geburtstage, Vereinsfeste und Firmenevents bis ca. 120 Gäste.
+              <p class="split-text">
+                Kompakte, druckvolle Musikanlage und stimmiges Partylicht für Hochzeiten, Geburtstage und Feste bis ca. 120 Gäste.
               </p>
-              <div class="split-tags">
-                <span class="split-tag">PL-Audio &amp; 15&quot; Bass</span>
-                <span class="split-tag">Movingheads &amp; Derbys</span>
-                <span class="split-tag">Verleih &amp; Aufbau</span>
-              </div>
-              <div class="split-cta-row">
-                <span class="split-cta-label">Bereich Eventtechnik öffnen <span class="arr">→</span></span>
-                <span class="split-meta">30 – 120 Gäste</span>
-              </div>
+            </div>
+            <div class="split-link">
+              Eventtechnik ansehen <span class="arr">→</span>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="studio-strip">
+      <section class="home-intro">
         <div class="container">
-          <div class="studio-card" data-reveal>
-            <div>
-              <div class="eyebrow">Zwei Disziplinen · Ein Ansprechpartner</div>
-              <h2 class="h2-section">Saubere Facharbeit statt anonymer Abfertigung.</h2>
-              <p class="lead-text" style="margin-bottom:22px">
-                Hinter e2-Dressler steht Jonathan Dressler, staatlich geprüfter Techniker aus Kaufbeuren. Ob Platinen-Reparatur auf dem Werkbank-Tisch, Steckdosen-Montage im Wohnraum oder satter Klang auf Ihrer Feier – direkt abgestimmt, ehrlich kalkuliert und ordentlich umgesetzt.
+          <div class="intro-bar" data-reveal>
+            <div class="intro-copy">
+              <div class="kicker">Kaufbeuren &amp; Ostallgäu</div>
+              <h2 class="h2" style="margin:0">Persönlich, sauber und fair kalkuliert.</h2>
+              <p>
+                Hinter e2-Dressler steht Jonathan Dressler, staatlich geprüfter Techniker. Ein direkter Ansprechpartner für Ihr Anliegen – ohne Umwege.
               </p>
-              <button class="btn btn-ghost" type="button" onclick="navigate('kontakt')">
-                Über mich &amp; Direktkontakt <span class="arr">→</span>
-              </button>
             </div>
-
-            <div class="metrics-row">
-              <div class="metric-item">
-                <div class="metric-val">1 : 1</div>
-                <div class="metric-lbl">Direkter Kontakt ohne Umwege</div>
-              </div>
-              <div class="metric-item">
-                <div class="metric-val">VDE</div>
-                <div class="metric-lbl">Geprüfte Sicherheit &amp; Protokoll</div>
-              </div>
-              <div class="metric-item">
-                <div class="metric-val">OAL</div>
-                <div class="metric-lbl">Kaufbeuren &amp; Ostallgäu vor Ort</div>
-              </div>
+            <div class="intro-actions">
+              <a class="btn btn-amber" href="https://wa.me/4915225764767" target="_blank" rel="noopener">WhatsApp schreiben →</a>
+              <button class="btn btn-ghost" type="button" onclick="navigate('kontakt')">Kontaktdaten</button>
             </div>
           </div>
         </div>
@@ -175,243 +153,210 @@
     </main>
 
     <!-- ======================================================================
-         PAGE 2: ELEKTROTECHNIK (DARK ARCHITECTURAL GRAPHITE, FULL SCOPE)
+         SEITE 2: ELEKTROTECHNIK (DUNKEL, REDUZIERT & VIELSEITIG)
          ====================================================================== -->
     <main id="page-elektrotechnik" class="page-view">
-      <section class="sub-hero">
+      <section class="hero-sec">
         <div class="container">
-          <button class="back-btn" type="button" onclick="navigate('start')">← Zurück zur Übersicht</button>
+          <button class="back-pill" type="button" onclick="navigate('start')">← Übersicht</button>
 
-          <div class="hero-split">
+          <div class="hero-grid">
             <div data-reveal>
-              <div class="eyebrow">01 / Elektrotechnik</div>
-              <h1 class="h1-hero">Reparatur, Installation &amp; geprüfte Sicherheit.</h1>
-              <p class="lead-text">
-                Von der gezielten Fehlersuche an defekten Elektro- und Audiogeräten über saubere Installationen in Haus und Wohnung bis zur normgerechten Betriebsmittelprüfung für Unternehmen im Raum Kaufbeuren.
+              <div class="kicker">Elektrotechnik</div>
+              <h1 class="h1">Reparatur, Installation &amp; Prüfung.</h1>
+              <p class="lead">
+                Gezielte Instandsetzung defekter Elektronik, zuverlässige Elektroarbeiten im Bestand und unkomplizierte Geräteprüfungen im Raum Kaufbeuren.
               </p>
-              <div class="hero-actions">
+              <div class="btn-row">
                 <button class="btn btn-amber" type="button" onclick="setElektroMode('reparatur', true)">
-                  Anliegen direkt anfragen <span class="arr">→</span>
+                  Direkt anfragen <span class="arr">→</span>
                 </button>
-                <a class="btn btn-ghost" href="#elektro-leistungen">
-                  Alle Leistungen ansehen
-                </a>
+                <a class="btn btn-ghost" href="#elektro-bereiche">Leistungen</a>
               </div>
             </div>
 
-            <div class="hero-visual" data-reveal data-delay="1">
-              <img src="assets/elektro-installation.jpg" alt="Moderne Elektroinstallation mit Schaltern, Steckdose und Spannungsprüfer" />
-              <div class="hero-caption">
-                <span>Installation · Instandsetzung · Messtechnik</span>
-                <span>DIN VDE</span>
-              </div>
+            <div class="hero-frame" data-reveal data-delay="1">
+              <img src="assets/elektro-installation.jpg" alt="Sauber installierte Schalter und Steckdosen" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3 GLEICHWERTIGE SÄULEN MIT ECHTER FOTOGRAFIE -->
-      <section id="elektro-leistungen" class="section-block">
+      <!-- 3 KLARE LEISTUNGSKARTEN -->
+      <section id="elektro-bereiche" class="sec">
         <div class="container">
-          <div class="section-head" data-reveal>
-            <div>
-              <div class="eyebrow">Leistungsspektrum</div>
-              <h2 class="h2-section" style="margin-bottom:0">Drei Schwerpunkte in der Elektrotechnik.</h2>
-            </div>
-            <p class="section-sub">
-              Praktische Lösungen für Privatkunden, Vereine und Betriebe – wirtschaftlich gedacht und technisch sauber dokumentiert.
-            </p>
+          <div class="sec-header" data-reveal>
+            <div class="kicker">Leistungen</div>
+            <h2 class="h2" style="margin:0">Drei Bereiche, ein sauberer Anspruch.</h2>
           </div>
 
-          <div class="pillars-grid">
-            <!-- SÄULE 1: REPARATUR -->
-            <article class="pillar-card" data-reveal>
-              <div class="pillar-photo">
-                <img src="assets/elektro-reparatur.jpg" alt="Reparatur einer Verstärker-Platine am Messplatz" />
+          <div class="cards-3">
+            <article class="feat-card" data-reveal>
+              <div class="feat-img">
+                <img src="assets/elektro-reparatur.jpg" alt="Elektronik-Reparatur auf Bauteilebene" />
               </div>
-              <div class="pillar-body">
-                <div class="pillar-kicker">01 · Instandsetzung</div>
-                <h3 class="pillar-title">Elektronik- &amp; Gerätereparatur</h3>
-                <p class="pillar-desc">
-                  Reparieren statt wegwerfen: gezielte Fehlerdiagnose und Reparatur auf Baugruppen- und Bauteilebene – mit ehrlicher Einschätzung vorab, ob es sich lohnt.
+              <div class="feat-body">
+                <h3 class="feat-title">Elektronik- &amp; Gerätereparatur</h3>
+                <p class="feat-text">
+                  Fehlersuche und Reparatur statt teurem Neukauf – mit ehrlicher Einschätzung vorab, ob es sich lohnt.
                 </p>
-                <ul class="pillar-list">
-                  <li>Audio- &amp; Eventtechnik (Subwoofer, Endstufen, Aktivboxen)</li>
-                  <li>Haushalts- &amp; Küchengeräte (z. B. Backofen, Kleingeräte)</li>
-                  <li>Elektrowerkzeuge inkl. abschließender VDE-Messung</li>
+                <ul class="feat-points">
+                  <li>Audio- &amp; PA-Technik (Subwoofer, Endstufen, Boxen)</li>
+                  <li>Haushaltsgeräte (z. B. Backofen, Kleingeräte)</li>
+                  <li>Elektrowerkzeuge &amp; Netzteile</li>
                 </ul>
-                <button class="pillar-action" type="button" onclick="setElektroMode('reparatur', true)">Reparatur anfragen <span>→</span></button>
+                <button class="feat-jump" type="button" onclick="setElektroMode('reparatur', true)">Reparatur anfragen →</button>
               </div>
             </article>
 
-            <!-- SÄULE 2: INSTALLATION -->
-            <article class="pillar-card" data-reveal data-delay="1">
-              <div class="pillar-photo">
-                <img src="assets/elektro-installation.jpg" alt="Sauber montierte anthrazitfarbene Schalter und Steckdose" />
+            <article class="feat-card" data-reveal data-delay="1">
+              <div class="feat-img">
+                <img src="assets/elektro-installation.jpg" alt="Moderne Schalter und Steckdosen" />
               </div>
-              <div class="pillar-body">
-                <div class="pillar-kicker">02 · Haus &amp; Gewerbe</div>
-                <h3 class="pillar-title">Elektroinstallation &amp; Service</h3>
-                <p class="pillar-desc">
-                  Zuverlässige Ausführung kleinerer und mittlerer Elektroarbeiten im Bestand – pünktlich, ordentlich hinterlassen und messtechnisch kontrolliert.
+              <div class="feat-body">
+                <h3 class="feat-title">Elektroinstallation</h3>
+                <p class="feat-text">
+                  Saubere Ausführung kleinerer und mittlerer Elektroarbeiten in Wohnung, Haus und Gewerbe.
                 </p>
-                <ul class="pillar-list">
-                  <li>Austausch &amp; Nachrüstung von Steckdosen und Schaltern</li>
-                  <li>Montage und Anschluss von Leuchten &amp; Lichtsystemen</li>
-                  <li>Fehlersuche im Stromkreis &amp; Prüfung nach DIN VDE 0100</li>
+                <ul class="feat-points">
+                  <li>Steckdosen und Schalter tauschen oder nachrüsten</li>
+                  <li>Lampen &amp; Beleuchtung anschließen</li>
+                  <li>Fehlersuche im Stromkreis &amp; Sicherheitsmessung</li>
                 </ul>
-                <button class="pillar-action" type="button" onclick="setElektroMode('installation', true)">Installation anfragen <span>→</span></button>
+                <button class="feat-jump" type="button" onclick="setElektroMode('installation', true)">Installation anfragen →</button>
               </div>
             </article>
 
-            <!-- SÄULE 3: PRÜFSERVICE -->
-            <article class="pillar-card" data-reveal data-delay="2">
-              <div class="pillar-photo">
-                <img src="assets/hero-elektro.jpg" alt="VDE-Prüfgerät auf sauberem Prüfplatz" />
+            <article class="feat-card" data-reveal data-delay="2">
+              <div class="feat-img">
+                <img src="assets/hero-elektro.jpg" alt="Messgerät am Prüfplatz" />
               </div>
-              <div class="pillar-body">
-                <div class="pillar-kicker">03 · Betriebssicherheit</div>
-                <h3 class="pillar-title">DGUV V3 &amp; VDE Prüfservice</h3>
-                <p class="pillar-desc">
-                  Rechtssichere Prüfung ortsveränderlicher elektrischer Arbeitsmittel für Betriebe, Praxen, Büros, Gastronomie und Vereine – gern auch außerhalb Ihrer Öffnungszeiten.
+              <div class="feat-body">
+                <h3 class="feat-title">Geräteprüfung für Betriebe</h3>
+                <p class="feat-text">
+                  Prüfung elektrischer Arbeitsmittel für Büros, Praxen, Werkstätten und Vereine – gern auch außerhalb Ihrer Öffnungszeiten.
                 </p>
-                <ul class="pillar-list">
-                  <li>Sicht-, Mess- &amp; Funktionsprüfung (DIN EN 50678 / 50699)</li>
-                  <li>Prüfplakette auf jedem bestandenen Betriebsmittel</li>
-                  <li>Übersichtliche PDF-Prüfprotokolle für BG &amp; Versicherung</li>
+                <ul class="feat-points">
+                  <li>Sichtprüfung, Messung &amp; Funktionscheck</li>
+                  <li>Prüfplakette direkt am Gerät</li>
+                  <li>Übersichtliche Protokolle als PDF</li>
                 </ul>
-                <button class="pillar-action" type="button" onclick="setElektroMode('dguv', true)">Prüfservice anfragen <span>→</span></button>
+                <button class="feat-jump" type="button" onclick="setElektroMode('dguv', true)">Prüfung anfragen →</button>
               </div>
             </article>
-          </div>
-
-          <div class="extra-strip" data-reveal>
-            <div class="extra-strip-left">
-              <div class="extra-strip-title">Zusätzlich: Mobile Stromversorgung &amp; technischer Support</div>
-              <div class="extra-strip-desc">Geprüfte Stromverteiler, Leitungsstrecken sowie Unterstützung bei temporären Stromlösungen für Feste und Projekte.</div>
-            </div>
-            <button class="btn btn-ghost" type="button" onclick="navigate('kontakt')">Kurz anfragen →</button>
           </div>
         </div>
       </section>
 
-      <!-- UNIVERSAL 3-STEP PROCESS -->
-      <section class="section-block" data-process>
+      <!-- KURZER ABLAUF -->
+      <section class="sec" data-process>
         <div class="container">
-          <div class="section-head" data-reveal>
-            <div>
-              <div class="eyebrow">Arbeitsweise</div>
-              <h2 class="h2-section" style="margin-bottom:0">Klarer Ablauf ohne Überraschungen.</h2>
-            </div>
+          <div class="sec-header" data-reveal>
+            <div class="kicker">Ablauf</div>
+            <h2 class="h2" style="margin:0">Unkompliziert in drei Schritten.</h2>
           </div>
 
-          <div class="process-track" aria-hidden="true">
-            <div class="process-track-fill"></div>
+          <div class="process-line" aria-hidden="true">
+            <div class="process-line-fill"></div>
           </div>
 
-          <div class="process-grid">
-            <div class="process-step">
-              <div class="process-num">01 · Kontakt</div>
-              <h3 class="process-title">Anliegen kurz schildern</h3>
-              <p class="process-desc">Schicken Sie mir einfach ein kurzes Foto vom defekten Gerät, Ihrem Installationswunsch oder der groben Geräteanzahl per WhatsApp oder E-Mail.</p>
+          <div class="steps-3">
+            <div class="step-box">
+              <div class="step-num">01</div>
+              <h3 class="step-title">Kurz melden</h3>
+              <p class="step-text">Foto vom Defekt oder kurzes Stichwort per WhatsApp oder E-Mail schicken.</p>
             </div>
-            <div class="process-step">
-              <div class="process-num">02 · Einschätzung</div>
-              <h3 class="process-title">Ehrliche Rückmeldung</h3>
-              <p class="process-desc">Sie erfahren vorab transparent, ob sich eine Reparatur wirtschaftlich lohnt und mit welchem Aufwand zu rechnen ist.</p>
+            <div class="step-box">
+              <div class="step-num">02</div>
+              <h3 class="step-title">Klare Einschätzung</h3>
+              <p class="step-text">Transparente Rückmeldung zum Aufwand – bevor Kosten entstehen.</p>
             </div>
-            <div class="process-step">
-              <div class="process-num">03 · Abschluss</div>
-              <h3 class="process-title">Saubere Umsetzung &amp; Messung</h3>
-              <p class="process-desc">Fachgerechte Ausführung, ordentliche Sicherheitskontrolle und – wo erforderlich – ein sauberes Mess- bzw. Prüfprotokoll.</p>
+            <div class="step-box">
+              <div class="step-num">03</div>
+              <h3 class="step-title">Sauber erledigt</h3>
+              <p class="step-text">Ordentliche Umsetzung, geprüfte Funktion und pünktliche Übergabe.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- MULTI-MODE ANFRAGE-KONFIGURATOR (Reparatur | Installation | DGUV V3) -->
-      <section id="elektro-anfrage" class="section-block" style="border-bottom:0">
+      <!-- SCHNELL-ANFRAGE ELEKTROTECHNIK -->
+      <section id="elektro-anfrage" class="sec sec-last">
         <div class="container">
-          <div class="config-shell" data-reveal>
-            <div class="config-grid">
+          <div class="config-card" data-reveal>
+            <div class="config-layout">
               <div>
-                <div class="eyebrow">Schnell-Anfrage · Elektrotechnik</div>
-                <h2 class="h2-section">Wobei kann ich helfen?</h2>
-                <p class="section-sub" style="margin-bottom:20px">
-                  Wählen Sie kurz den passenden Bereich – Ihre Angaben werden direkt in eine unverbindliche Nachricht übernommen.
-                </p>
+                <div class="kicker">Schnell-Anfrage</div>
+                <h2 class="h2" style="margin-bottom:18px">Worum geht es?</h2>
 
-                <div class="mode-tabs" id="el-mode-tabs" role="tablist" aria-label="Elektrotechnik Thema">
-                  <button type="button" class="mode-tab active" data-mode="reparatur" onclick="setElektroMode('reparatur')">Gerätereparatur</button>
-                  <button type="button" class="mode-tab" data-mode="installation" onclick="setElektroMode('installation')">Installation</button>
-                  <button type="button" class="mode-tab" data-mode="dguv" onclick="setElektroMode('dguv')">DGUV V3 Prüfung</button>
+                <div class="seg-tabs" id="el-mode-tabs" role="tablist">
+                  <button type="button" class="seg-tab active" data-mode="reparatur" onclick="setElektroMode('reparatur')">Reparatur</button>
+                  <button type="button" class="seg-tab" data-mode="installation" onclick="setElektroMode('installation')">Installation</button>
+                  <button type="button" class="seg-tab" data-mode="dguv" onclick="setElektroMode('dguv')">Prüfung</button>
                 </div>
 
-                <!-- PANE 1: REPARATUR -->
+                <!-- TAB 1: REPARATUR -->
                 <div id="pane-reparatur" class="mode-pane active">
-                  <span class="field-label">Um welches Gerät geht es?</span>
-                  <div class="chip-row" id="rep-cat-chips">
-                    <button type="button" class="chip-btn selected" data-val="Audio- / PA-Technik" onclick="selectChip(this,'rep-cat-chips');updateElektroConfig()">Audio- / PA-Technik</button>
+                  <span class="lbl">Geräteart</span>
+                  <div class="chips" id="rep-cat-chips">
+                    <button type="button" class="chip-btn selected" data-val="Audio &amp; PA" onclick="selectChip(this,'rep-cat-chips');updateElektroConfig()">Audio &amp; PA</button>
                     <button type="button" class="chip-btn" data-val="Haushaltsgerät" onclick="selectChip(this,'rep-cat-chips');updateElektroConfig()">Haushaltsgerät</button>
-                    <button type="button" class="chip-btn" data-val="Elektrowerkzeug" onclick="selectChip(this,'rep-cat-chips');updateElektroConfig()">Elektrowerkzeug</button>
-                    <button type="button" class="chip-btn" data-val="Sonstige Elektronik" onclick="selectChip(this,'rep-cat-chips');updateElektroConfig()">Sonstige Elektronik</button>
+                    <button type="button" class="chip-btn" data-val="Elektrowerkzeug" onclick="selectChip(this,'rep-cat-chips');updateElektroConfig()">Werkzeug</button>
+                    <button type="button" class="chip-btn" data-val="Sonstige Elektronik" onclick="selectChip(this,'rep-cat-chips');updateElektroConfig()">Sonstiges</button>
                   </div>
 
-                  <span class="field-label">Wie äußert sich der Fehler?</span>
-                  <div class="chip-row" id="rep-sym-chips" style="margin-bottom:0">
-                    <button type="button" class="chip-btn selected" data-val="Komplett ohne Funktion" onclick="selectChip(this,'rep-sym-chips');updateElektroConfig()">Ohne Funktion</button>
-                    <button type="button" class="chip-btn" data-val="Aussetzer / Wackelkontakt" onclick="selectChip(this,'rep-sym-chips');updateElektroConfig()">Aussetzer / Wackelkontakt</button>
-                    <button type="button" class="chip-btn" data-val="Sicherung löst aus / Defekt spürbar" onclick="selectChip(this,'rep-sym-chips');updateElektroConfig()">Sicherung löst aus</button>
+                  <span class="lbl">Fehlerbild</span>
+                  <div class="chips chips-last" id="rep-sym-chips">
+                    <button type="button" class="chip-btn selected" data-val="Ohne Funktion" onclick="selectChip(this,'rep-sym-chips');updateElektroConfig()">Ohne Funktion</button>
+                    <button type="button" class="chip-btn" data-val="Aussetzer / Wackelkontakt" onclick="selectChip(this,'rep-sym-chips');updateElektroConfig()">Aussetzer</button>
+                    <button type="button" class="chip-btn" data-val="Sicherung fliegt" onclick="selectChip(this,'rep-sym-chips');updateElektroConfig()">Sicherung fliegt</button>
                   </div>
                 </div>
 
-                <!-- PANE 2: INSTALLATION -->
+                <!-- TAB 2: INSTALLATION -->
                 <div id="pane-installation" class="mode-pane">
-                  <span class="field-label">Was steht an?</span>
-                  <div class="chip-row" id="inst-work-chips">
-                    <button type="button" class="chip-btn selected" data-val="Steckdosen &amp; Schalter" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Steckdosen &amp; Schalter</button>
-                    <button type="button" class="chip-btn" data-val="Leuchten &amp; Lichtmontage" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Leuchten &amp; Licht</button>
-                    <button type="button" class="chip-btn" data-val="Fehlersuche / VDE-Messung" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Fehlersuche / Messung</button>
-                    <button type="button" class="chip-btn" data-val="Sonstige Kleininstallation" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Sonstiges Vorhaben</button>
+                  <span class="lbl">Aufgabe</span>
+                  <div class="chips" id="inst-work-chips">
+                    <button type="button" class="chip-btn selected" data-val="Steckdosen &amp; Schalter" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Steckdosen / Schalter</button>
+                    <button type="button" class="chip-btn" data-val="Lampen &amp; Licht" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Lampen &amp; Licht</button>
+                    <button type="button" class="chip-btn" data-val="Fehlersuche" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Fehlersuche</button>
+                    <button type="button" class="chip-btn" data-val="Sonstiges Vorhaben" onclick="selectChip(this,'inst-work-chips');updateElektroConfig()">Sonstiges</button>
                   </div>
 
-                  <span class="field-label">Wo befindet sich das Objekt?</span>
-                  <div class="chip-row" id="inst-loc-chips" style="margin-bottom:0">
-                    <button type="button" class="chip-btn selected" data-val="Privat (Haus / Wohnung)" onclick="selectChip(this,'inst-loc-chips');updateElektroConfig()">Privat (Haus / Wohnung)</button>
-                    <button type="button" class="chip-btn" data-val="Gewerbe / Büro / Praxis" onclick="selectChip(this,'inst-loc-chips');updateElektroConfig()">Gewerbe / Praxis / Verein</button>
+                  <span class="lbl">Bereich</span>
+                  <div class="chips chips-last" id="inst-loc-chips">
+                    <button type="button" class="chip-btn selected" data-val="Privat" onclick="selectChip(this,'inst-loc-chips');updateElektroConfig()">Privat</button>
+                    <button type="button" class="chip-btn" data-val="Gewerbe / Verein" onclick="selectChip(this,'inst-loc-chips');updateElektroConfig()">Gewerbe / Verein</button>
                   </div>
                 </div>
 
-                <!-- PANE 3: DGUV V3 -->
+                <!-- TAB 3: PRÜFUNG -->
                 <div id="pane-dguv" class="mode-pane">
-                  <div class="slider-box">
-                    <div class="slider-top">
-                      <span class="field-label" style="margin:0">Ungefähre Geräteanzahl</span>
-                      <span id="dguv-slider-val" class="slider-val">25 Geräte</span>
+                  <div class="range-block">
+                    <div class="range-row">
+                      <span class="lbl" style="margin:0">Ungefähre Geräteanzahl</span>
+                      <span id="dguv-slider-val" class="range-out">25 Geräte</span>
                     </div>
                     <input id="dguv-slider" type="range" min="5" max="150" step="5" value="25" oninput="updateElektroConfig()" />
                   </div>
 
-                  <span class="field-label">Bevorzugtes Zeitfenster</span>
-                  <div class="chip-row" id="dguv-slot-chips" style="margin-bottom:0">
-                    <button type="button" class="chip-btn selected" data-val="Werktags tagsüber" onclick="selectChip(this,'dguv-slot-chips');updateElektroConfig()">Werktags tagsüber</button>
-                    <button type="button" class="chip-btn" data-val="Nach Feierabend" onclick="selectChip(this,'dguv-slot-chips');updateElektroConfig()">Nach Feierabend</button>
-                    <button type="button" class="chip-btn" data-val="Am Wochenende" onclick="selectChip(this,'dguv-slot-chips');updateElektroConfig()">Am Wochenende</button>
+                  <span class="lbl">Wunschzeit</span>
+                  <div class="chips chips-last" id="dguv-slot-chips">
+                    <button type="button" class="chip-btn selected" data-val="Tagsüber" onclick="selectChip(this,'dguv-slot-chips');updateElektroConfig()">Tagsüber</button>
+                    <button type="button" class="chip-btn" data-val="Nach Feierabend" onclick="selectChip(this,'dguv-slot-chips');updateElektroConfig()">Feierabend</button>
+                    <button type="button" class="chip-btn" data-val="Am Wochenende" onclick="selectChip(this,'dguv-slot-chips');updateElektroConfig()">Wochenende</button>
                   </div>
                 </div>
               </div>
 
-              <!-- SUMMARY -->
-              <div class="summary-box">
-                <div class="eyebrow" style="margin-bottom:12px">Ihre Zusammenfassung</div>
+              <div class="summary-panel">
+                <div class="kicker">Übersicht</div>
                 <div id="el-summary-rows"></div>
-                <div class="summary-actions">
+                <div class="sum-btns">
                   <a id="el-wa-btn" class="btn btn-amber" href="#" target="_blank" rel="noopener">
-                    Per WhatsApp anfragen <span class="arr">→</span>
+                    Per WhatsApp senden <span class="arr">→</span>
                   </a>
-                  <a id="el-mail-btn" class="btn btn-ghost" href="#">
-                    Alternativ per E-Mail senden
-                  </a>
+                  <a id="el-mail-btn" class="btn btn-ghost" href="#">Per E-Mail anfragen</a>
                 </div>
               </div>
             </div>
@@ -421,96 +366,85 @@
     </main>
 
     <!-- ======================================================================
-         PAGE 3: EVENTTECHNIK (DARK STAGE OBSIDIAN, REALISTIC GEAR)
+         SEITE 3: EVENTTECHNIK (DUNKEL, KOMPAKT & EHRLICH)
          ====================================================================== -->
     <main id="page-eventtechnik" class="page-view">
-      <section class="sub-hero">
+      <section class="hero-sec">
         <div class="container">
-          <button class="back-btn" type="button" onclick="navigate('start')">← Zurück zur Übersicht</button>
+          <button class="back-pill" type="button" onclick="navigate('start')">← Übersicht</button>
 
-          <div class="hero-split">
+          <div class="hero-grid">
             <div data-reveal>
-              <div class="eyebrow">02 / Eventtechnik</div>
-              <h1 class="h1-hero">Klarer Sound &amp; stimmiges Licht für Ihre Feier.</h1>
-              <p class="lead-text">
-                Kompakte, professionelle Ton- und Lichttechnik ohne überdimensionierten Bühnen-Overkill – abgestimmt auf Hochzeiten, Geburtstage, Vereinsfeste und Firmenevents mit ca. 30 bis 120 Gästen.
+              <div class="kicker">Eventtechnik</div>
+              <h1 class="h1">Satter Sound &amp; stimmiges Licht.</h1>
+              <p class="lead">
+                Kompakte Ton- und Lichttechnik für Hochzeiten, Geburtstage, Vereinsfeste und kleine Firmenevents mit ca. 30 bis 120 Gästen.
               </p>
-              <div class="hero-actions">
+              <div class="btn-row">
                 <a class="btn btn-amber" href="#event-anfrage">
-                  Event-Setup zusammenstellen <span class="arr">→</span>
+                  Termin anfragen <span class="arr">→</span>
                 </a>
-                <a class="btn btn-ghost" href="#event-equipment">
-                  Technik im Detail
-                </a>
+                <a class="btn btn-ghost" href="#event-technik">Ausstattung</a>
               </div>
             </div>
 
-            <div class="hero-visual" data-reveal data-delay="1">
-              <img src="assets/hero-event.jpg" alt="Kompaktes 2.1 PA-Soundsystem und LED-Lichtstativ in einer Feier-Location" />
-              <div class="hero-caption">
-                <span>2.1 PA-System &amp; LED-Licht</span>
-                <span>30 – 120 Gäste</span>
-              </div>
+            <div class="hero-frame" data-reveal data-delay="1">
+              <img src="assets/hero-event.jpg" alt="Kompaktes PA- und Licht-Setup in einer Location" />
             </div>
           </div>
         </div>
       </section>
 
-      <!-- EQUIPMENT CARDS -->
-      <section id="event-equipment" class="section-block">
+      <!-- EQUIPMENT -->
+      <section id="event-technik" class="sec">
         <div class="container">
-          <div class="section-head" data-reveal>
-            <div>
-              <div class="eyebrow">Ausstattung</div>
-              <h2 class="h2-section" style="margin-bottom:0">Kompakt gebaut, sauber verkabelt.</h2>
-            </div>
-            <p class="section-sub">
-              Hochwertige Komponenten, die optisch dezent in jede Location passen und klanglich souverän abliefern.
-            </p>
+          <div class="sec-header" data-reveal>
+            <div class="kicker">Ausstattung</div>
+            <h2 class="h2" style="margin:0">Kompakt, druckvoll und schnell aufgebaut.</h2>
           </div>
 
-          <div class="pillars-grid">
-            <article class="pillar-card" data-reveal>
-              <div class="pillar-body">
-                <div class="pillar-kicker">01 · Beschallung</div>
-                <h3 class="pillar-title">Druckvolles 2.1 PA-System</h3>
-                <p class="pillar-desc">
-                  Saubere Sprachverständlichkeit beim Essen und satter, kontrollierter Bass auf der Tanzfläche – ohne unangenehmes Dröhnen.
+          <div class="cards-3">
+            <article class="feat-card" data-reveal>
+              <div class="feat-body">
+                <div class="kicker">01 · Ton</div>
+                <h3 class="feat-title">2.1 Musikanlage</h3>
+                <p class="feat-text">
+                  Klare Sprache und kräftiger Bass auf der Tanzfläche – optisch dezent in jeder Location.
                 </p>
-                <ul class="pillar-list">
-                  <li>2× PL-Audio Gala 28 Topteile auf dezenten Stativen</li>
-                  <li>1× 15&quot; Plansound Subwoofer für kräftiges Fundament</li>
-                  <li>Direkter Anschluss für Laptop, Smartphone, Mischpult &amp; DJ</li>
+                <ul class="feat-points">
+                  <li>2× PL-Audio Gala 28 Topteile</li>
+                  <li>15&quot; Plansound Subwoofer</li>
+                  <li>Direktanschluss für Laptop, Handy &amp; DJ</li>
                 </ul>
               </div>
             </article>
 
-            <article class="pillar-card" data-reveal data-delay="1">
-              <div class="pillar-body">
-                <div class="pillar-kicker">02 · Lichtdesign</div>
-                <h3 class="pillar-title">Dynamisches Party- &amp; Tanzlicht</h3>
-                <p class="pillar-desc">
-                  Lebendige Lichtstimmung passend zur Musik – platzsparend auf Stativ/Traverse montiert und schnell einsatzbereit.
+            <article class="feat-card" data-reveal data-delay="1">
+              <div class="feat-body">
+                <div class="kicker">02 · Licht</div>
+                <h3 class="feat-title">Bewegtes Partylicht</h3>
+                <p class="feat-text">
+                  Stimmige Tanzflächen-Beleuchtung auf einem sauberen Stativ – passend zum Takt der Musik.
                 </p>
-                <ul class="pillar-list">
-                  <li>4× LED Mini-Movingheads für bewegte Beams &amp; Farben</li>
-                  <li>2× LED Derbys für raumfüllende Tanzflächen-Effekte</li>
-                  <li>Musikgesteuerter Automatikbetrieb oder abgestimmte Szenen</li>
+                <ul class="feat-points">
+                  <li>4× LED Mini-Movingheads</li>
+                  <li>2× LED Derbys für Flächeneffekte</li>
+                  <li>Musikgesteuert oder feste Lichtszenen</li>
                 </ul>
               </div>
             </article>
 
-            <article class="pillar-card" data-reveal data-delay="2">
-              <div class="pillar-body">
-                <div class="pillar-kicker">03 · Rundum-Sorglos</div>
-                <h3 class="pillar-title">Aufbau, Einweisung &amp; Sicherheit</h3>
-                <p class="pillar-desc">
-                  Auf Wunsch liefere ich alles an, verlege sämtliche Leitungen stolperfrei und weise Sie vor Ort entspannt ein.
+            <article class="feat-card" data-reveal data-delay="2">
+              <div class="feat-body">
+                <div class="kicker">03 · Service</div>
+                <h3 class="feat-title">Lieferung oder Abholung</h3>
+                <p class="feat-text">
+                  Entweder komplett geliefert und stolperfrei aufgebaut – oder unkompliziert selbst abgeholt.
                 </p>
-                <ul class="pillar-list">
-                  <li>Lieferung, Auf- &amp; Abbau in Kaufbeuren &amp; Ostallgäu</li>
-                  <li>Alternativ unkomplizierte Selbstabholung möglich</li>
-                  <li>Sämtliche Geräte &amp; Leitungen nach DGUV V3 geprüft</li>
+                <ul class="feat-points">
+                  <li>Auf- &amp; Abbau im Raum Kaufbeuren</li>
+                  <li>Kurze, einfache Einweisung vor Ort</li>
+                  <li>Alle Kabel &amp; Stative komplett dabei</li>
                 </ul>
               </div>
             </article>
@@ -518,87 +452,79 @@
         </div>
       </section>
 
-      <!-- EVENT PROCESS -->
-      <section class="section-block" data-process>
+      <!-- ABLAUF EVENT -->
+      <section class="sec" data-process>
         <div class="container">
-          <div class="section-head" data-reveal>
-            <div>
-              <div class="eyebrow">Ablauf</div>
-              <h2 class="h2-section" style="margin-bottom:0">Entspannte Planung für Ihren Abend.</h2>
-            </div>
+          <div class="sec-header" data-reveal>
+            <div class="kicker">Ablauf</div>
+            <h2 class="h2" style="margin:0">Entspannt bis zum letzten Song.</h2>
           </div>
 
-          <div class="process-track" aria-hidden="true">
-            <div class="process-track-fill"></div>
+          <div class="process-line" aria-hidden="true">
+            <div class="process-line-fill"></div>
           </div>
 
-          <div class="process-grid">
-            <div class="process-step">
-              <div class="process-num">01 · Anfrage</div>
-              <h3 class="process-title">Termin &amp; Location klären</h3>
-              <p class="process-desc">Datum, Raumgröße und Gästezahl kurz durchgeben – ich empfehle Ihnen genau das Paket, das für Ihre Feier Sinn ergibt.</p>
+          <div class="steps-3">
+            <div class="step-box">
+              <div class="step-num">01</div>
+              <h3 class="step-title">Termin anfragen</h3>
+              <p class="step-text">Datum, Ort und Gästezahl kurz durchgeben.</p>
             </div>
-            <div class="process-step">
-              <div class="process-num">02 · Vorbereiteter Aufbau</div>
-              <h3 class="process-title">Soundcheck &amp; kurze Einweisung</h3>
-              <p class="process-desc">Pünktlicher Aufbau vor Eintreffen Ihrer Gäste, sauberer Klang- und Lichtcheck sowie einfache Erklärung der Anschlüsse.</p>
+            <div class="step-box">
+              <div class="step-num">02</div>
+              <h3 class="step-title">Aufbau &amp; Soundcheck</h3>
+              <p class="step-text">Alles steht fertig eingerichtet, bevor Ihre Gäste kommen.</p>
             </div>
-            <div class="process-step">
-              <div class="process-num">03 · Feiern</div>
-              <h3 class="process-title">Sorglos genießen &amp; Abbau</h3>
-              <p class="process-desc">Sie konzentrieren sich voll auf Ihre Gäste – am Folgetag oder nach Absprache wird alles wieder sauber abgebaut.</p>
+            <div class="step-box">
+              <div class="step-num">03</div>
+              <h3 class="step-title">Feiern &amp; Abbau</h3>
+              <p class="step-text">Sie genießen den Abend – am nächsten Tag wird wieder abgebaut.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- EVENT CONFIGURATOR -->
-      <section id="event-anfrage" class="section-block" style="border-bottom:0">
+      <!-- EVENT KONFIGURATOR -->
+      <section id="event-anfrage" class="sec sec-last">
         <div class="container">
-          <div class="config-shell" data-reveal>
-            <div class="config-grid">
+          <div class="config-card" data-reveal>
+            <div class="config-layout">
               <div>
-                <div class="eyebrow">Termin- &amp; Paket-Anfrage</div>
-                <h2 class="h2-section">Stellen Sie Ihr Event kurz zusammen.</h2>
-                <p class="section-sub" style="margin-bottom:22px">
-                  Mit drei Klicks zur fertigen, unverbindlichen Anfrage per WhatsApp oder E-Mail.
-                </p>
+                <div class="kicker">Termin-Anfrage</div>
+                <h2 class="h2" style="margin-bottom:18px">Setup kurz auswählen.</h2>
 
-                <span class="field-label">Anlass der Veranstaltung</span>
-                <div class="chip-row" id="ev-occ-chips">
-                  <button type="button" class="chip-btn selected" data-val="Geburtstag / Party" onclick="selectChip(this,'ev-occ-chips');updateEventConfig()">Geburtstag / Party</button>
+                <span class="lbl">Anlass</span>
+                <div class="chips" id="ev-occ-chips">
+                  <button type="button" class="chip-btn selected" data-val="Party / Geburtstag" onclick="selectChip(this,'ev-occ-chips');updateEventConfig()">Geburtstag / Party</button>
                   <button type="button" class="chip-btn" data-val="Hochzeit" onclick="selectChip(this,'ev-occ-chips');updateEventConfig()">Hochzeit</button>
                   <button type="button" class="chip-btn" data-val="Vereinsfest" onclick="selectChip(this,'ev-occ-chips');updateEventConfig()">Vereinsfest</button>
                   <button type="button" class="chip-btn" data-val="Firmenevent" onclick="selectChip(this,'ev-occ-chips');updateEventConfig()">Firmenevent</button>
                 </div>
 
-                <span class="field-label">Gewünschter Umfang</span>
-                <div class="chip-row" id="ev-set-chips">
-                  <button type="button" class="chip-btn selected" data-val="Komplett-Setup (Ton &amp; Licht)" onclick="selectChip(this,'ev-set-chips');updateEventConfig()">Komplett (Ton + Licht)</button>
-                  <button type="button" class="chip-btn" data-val="Nur 2.1 PA-Tonanlage" onclick="selectChip(this,'ev-set-chips');updateEventConfig()">Nur Tonanlage</button>
-                  <button type="button" class="chip-btn" data-val="Nur LED-Lichtpaket" onclick="selectChip(this,'ev-set-chips');updateEventConfig()">Nur Lichtpaket</button>
+                <span class="lbl">Technik</span>
+                <div class="chips" id="ev-set-chips">
+                  <button type="button" class="chip-btn selected" data-val="Ton + Licht" onclick="selectChip(this,'ev-set-chips');updateEventConfig()">Ton + Licht</button>
+                  <button type="button" class="chip-btn" data-val="Nur Tonanlage" onclick="selectChip(this,'ev-set-chips');updateEventConfig()">Nur Ton</button>
+                  <button type="button" class="chip-btn" data-val="Nur Lichtpaket" onclick="selectChip(this,'ev-set-chips');updateEventConfig()">Nur Licht</button>
                 </div>
 
-                <span class="field-label">Lieferung oder Abholung</span>
-                <div class="chip-row" id="ev-srv-chips" style="margin-bottom:0">
-                  <button type="button" class="chip-btn selected" data-val="Inkl. Lieferung &amp; Aufbau" onclick="selectChip(this,'ev-srv-chips');updateEventConfig()">Mit Lieferung &amp; Aufbau</button>
-                  <button type="button" class="chip-btn" data-val="Selbstabholung in Kaufbeuren" onclick="selectChip(this,'ev-srv-chips');updateEventConfig()">Selbstabholung (Kaufbeuren)</button>
+                <span class="lbl">Übergabe</span>
+                <div class="chips chips-last" id="ev-srv-chips">
+                  <button type="button" class="chip-btn selected" data-val="Mit Lieferung &amp; Aufbau" onclick="selectChip(this,'ev-srv-chips');updateEventConfig()">Mit Aufbau</button>
+                  <button type="button" class="chip-btn" data-val="Selbstabholung" onclick="selectChip(this,'ev-srv-chips');updateEventConfig()">Selbstabholung</button>
                 </div>
               </div>
 
-              <div class="summary-box">
-                <div class="eyebrow" style="margin-bottom:12px">Gewähltes Event-Setup</div>
-                <div class="summary-row"><span>Anlass</span><strong id="sum-ev-occ">Geburtstag / Party</strong></div>
-                <div class="summary-row"><span>Technik</span><strong id="sum-ev-set">Komplett-Setup (Ton &amp; Licht)</strong></div>
-                <div class="summary-row"><span>Service</span><strong id="sum-ev-srv">Inkl. Lieferung &amp; Aufbau</strong></div>
-                <div class="summary-row"><span>Optimale Größe</span><strong>ca. 30 – 120 Gäste</strong></div>
-                <div class="summary-actions">
+              <div class="summary-panel">
+                <div class="kicker">Auswahl</div>
+                <div class="sum-item"><span>Anlass</span><strong id="sum-ev-occ">Party / Geburtstag</strong></div>
+                <div class="sum-item"><span>Umfang</span><strong id="sum-ev-set">Ton + Licht</strong></div>
+                <div class="sum-item"><span>Service</span><strong id="sum-ev-srv">Mit Lieferung &amp; Aufbau</strong></div>
+                <div class="sum-btns">
                   <a id="ev-wa-btn" class="btn btn-amber" href="#" target="_blank" rel="noopener">
-                    Termin per WhatsApp anfragen <span class="arr">→</span>
+                    Per WhatsApp anfragen <span class="arr">→</span>
                   </a>
-                  <a id="ev-mail-btn" class="btn btn-ghost" href="#">
-                    Alternativ per E-Mail anfragen
-                  </a>
+                  <a id="ev-mail-btn" class="btn btn-ghost" href="#">Per E-Mail anfragen</a>
                 </div>
               </div>
             </div>
@@ -608,53 +534,53 @@
     </main>
 
     <!-- ======================================================================
-         PAGE 4: KONTAKT & ÜBER MICH
+         SEITE 4: KONTAKT
          ====================================================================== -->
     <main id="page-kontakt" class="page-view">
-      <section class="sub-hero" style="border-bottom:0">
+      <section class="hero-sec" style="border-bottom:0">
         <div class="container">
-          <button class="back-btn" type="button" onclick="navigate('start')">← Zurück zur Übersicht</button>
+          <button class="back-pill" type="button" onclick="navigate('start')">← Übersicht</button>
 
-          <div class="hero-split">
+          <div class="hero-grid">
             <div data-reveal>
-              <div class="eyebrow">Über mich &amp; Kontakt</div>
-              <h1 class="h1-hero">Direkter Draht statt Warteschleife.</h1>
-              <p class="lead-text" style="margin-bottom:0">
-                Ich bin Jonathan Dressler, staatlich geprüfter Techniker für Elektrotechnik in Kaufbeuren. Schreiben Sie mir Ihr Anliegen gern unkompliziert per WhatsApp oder E-Mail – ich melde mich zeitnah persönlich zurück.
+              <div class="kicker">Kontakt</div>
+              <h1 class="h1">Direkt schreiben oder anrufen.</h1>
+              <p class="lead" style="margin-bottom:0">
+                Am schnellsten geht es per WhatsApp oder E-Mail – gerne direkt mit einem kurzen Foto oder Ihrem Wunschtermin.
               </p>
             </div>
 
-            <div class="spec-table" data-reveal data-delay="1">
-              <div class="spec-row"><span>Inhaber</span><strong>Jonathan Dressler</strong></div>
-              <div class="spec-row"><span>Qualifikation</span><strong>Staatl. gepr. Techniker (Elektrotechnik)</strong></div>
-              <div class="spec-row"><span>Anschrift</span><strong>Am Geisbichel 9 · 87600 Kaufbeuren</strong></div>
-              <div class="spec-row"><span>Einsatzgebiet</span><strong>Kaufbeuren &amp; Ostallgäu</strong></div>
+            <div class="info-list" data-reveal data-delay="1">
+              <div class="info-row"><span>Inhaber</span><strong>Jonathan Dressler</strong></div>
+              <div class="info-row"><span>Qualifikation</span><strong>Staatl. gepr. Techniker</strong></div>
+              <div class="info-row"><span>Standort</span><strong>Am Geisbichel 9 · 87600 Kaufbeuren</strong></div>
+              <div class="info-row"><span>Region</span><strong>Kaufbeuren &amp; Ostallgäu</strong></div>
             </div>
           </div>
 
-          <div class="contact-cards" data-reveal data-delay="2">
-            <a id="contact-wa-card" class="contact-tile featured" href="https://wa.me/4915225764767" target="_blank" rel="noopener">
+          <div class="contact-grid" data-reveal data-delay="2">
+            <a id="tile-wa" class="contact-box primary" href="https://wa.me/4915225764767" target="_blank" rel="noopener">
               <div>
-                <div class="ct-kicker">Schnellster Weg · WhatsApp</div>
-                <div class="ct-val">+49 1522 5764767</div>
+                <div class="cb-label">WhatsApp</div>
+                <div class="cb-value">+49 1522 5764767</div>
               </div>
-              <div class="ct-hint">Ideal auch für Fotos von defekten Geräten oder Typenschildern →</div>
+              <div class="cb-note">Nachricht oder Foto senden →</div>
             </a>
 
-            <a id="contact-mail-card" class="contact-tile" href="mailto:info@e2-dressler.de">
+            <a id="tile-mail" class="contact-box" href="mailto:info@e2-dressler.de">
               <div>
-                <div class="ct-kicker">E-Mail</div>
-                <div class="ct-val">info@e2-dressler.de</div>
+                <div class="cb-label">E-Mail</div>
+                <div class="cb-value">info@e2-dressler.de</div>
               </div>
-              <div class="ct-hint">Für Angebote, Gerätelisten oder Terminabstimmungen →</div>
+              <div class="cb-note">Für Anfragen &amp; Angebote →</div>
             </a>
 
-            <a id="contact-tel-card" class="contact-tile" href="tel:+4915225764767">
+            <a id="tile-tel" class="contact-box" href="tel:+4915225764767">
               <div>
-                <div class="ct-kicker">Telefon</div>
-                <div class="ct-val">+49 1522 5764767</div>
+                <div class="cb-label">Telefon</div>
+                <div class="cb-value">+49 1522 5764767</div>
               </div>
-              <div class="ct-hint">Direkt anrufen – falls im Einsatz, rufe ich zuverlässig zurück →</div>
+              <div class="cb-note">Direkt anrufen →</div>
             </a>
           </div>
         </div>
@@ -662,14 +588,12 @@
     </main>
   </div>
 
-  <!-- ========================================================================
-       FOOTER & LEGAL LINKS
-       ======================================================================== -->
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-flex">
-      <div><strong>e2-Dressler</strong> · Inh. Jonathan Dressler · Am Geisbichel 9 · 87600 Kaufbeuren</div>
-      <div class="footer-nav">
-        <button id="footer-impressum-btn" type="button" onclick="openImpressum()">Impressum</button>
+    <div class="container footer-row">
+      <div><strong>e2-Dressler</strong> · Jonathan Dressler · Am Geisbichel 9 · 87600 Kaufbeuren</div>
+      <div class="footer-links">
+        <button id="btn-impressum" type="button" onclick="openImpressum()">Impressum</button>
         <a href="dokumente/e2-Dressler-Datenschutzerklaerung.pdf" target="_blank" rel="noopener">Datenschutz</a>
         <a href="dokumente/e2-Dressler-AGB.pdf" target="_blank" rel="noopener">AGB</a>
         <a href="dokumente/e2-Dressler-Widerrufsbelehrung.pdf" target="_blank" rel="noopener">Widerruf</a>
@@ -679,22 +603,21 @@
 
   <!-- IMPRESSUM MODAL -->
   <div id="impressum-modal" class="modal-backdrop" onclick="if(event.target===this) closeImpressum()">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="impressum-heading">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="imp-title">
       <div class="modal-head">
-        <h3 id="impressum-heading">Impressum</h3>
+        <h3 id="imp-title">Impressum</h3>
         <button class="modal-close-btn" type="button" onclick="closeImpressum()" aria-label="Schließen">✕</button>
       </div>
       <p style="margin-top:0">
         <strong>e2-Dressler – Elektro- &amp; Eventtechnik</strong><br />
-        Inhaber: Jonathan Dressler (Staatlich geprüfter Techniker)<br />
-        Am Geisbichel 9<br />
-        87600 Kaufbeuren
+        Inhaber: Jonathan Dressler<br />
+        Am Geisbichel 9 · 87600 Kaufbeuren
       </p>
       <p>
         Telefon: +49 1522 5764767<br />
         E-Mail: info@e2-dressler.de
       </p>
-      <p style="color:var(--text-secondary);font-size:13px;margin-bottom:0">
+      <p style="color:var(--muted);font-size:13px;margin-bottom:0">
         Angaben gem. § 5 DDG · USt-IdNr.: DE464701070<br />
         Kleinunternehmer gemäß § 19 Abs. 1 UStG.
       </p>

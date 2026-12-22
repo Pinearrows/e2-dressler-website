@@ -1,20 +1,12 @@
 /* ==========================================================================
-   e2-Dressler — Navigation, View Transitions & Interactive Configurators
+   e2-Dressler — Clean Navigation, View Transitions & Quick Configurators
    ========================================================================== */
 
 const PAGE_META = {
-  start: {
-    title: "e2-Dressler — Elektro- & Eventtechnik | Kaufbeuren"
-  },
-  elektrotechnik: {
-    title: "Elektrotechnik: Reparatur, Installation & Prüfservice | e2-Dressler"
-  },
-  eventtechnik: {
-    title: "Eventtechnik: Ton & Licht für Feiern im Ostallgäu | e2-Dressler"
-  },
-  kontakt: {
-    title: "Kontakt & Über mich — Jonathan Dressler | e2-Dressler Kaufbeuren"
-  }
+  start: { title: "e2-Dressler — Elektro- & Eventtechnik | Kaufbeuren" },
+  elektrotechnik: { title: "Elektrotechnik — Reparatur, Installation & Prüfung | e2-Dressler" },
+  eventtechnik: { title: "Eventtechnik — Ton & Licht für Feiern | e2-Dressler" },
+  kontakt: { title: "Kontakt — Jonathan Dressler | e2-Dressler Kaufbeuren" }
 };
 
 let currentPage = "start";
@@ -29,7 +21,7 @@ function setPageDOM(target) {
     el.classList.toggle("active", el.id === `page-${key}`);
   });
 
-  document.querySelectorAll(".nav-tab").forEach((btn) => {
+  document.querySelectorAll("[data-nav]").forEach((btn) => {
     const isActive = btn.dataset.nav === key;
     btn.classList.toggle("active", isActive);
     btn.setAttribute("aria-current", isActive ? "page" : "false");
@@ -55,13 +47,18 @@ function navigate(target, ev) {
       if (window.location.hash !== `#${next}`) {
         history.pushState({ page: next }, "", `#${next}`);
       }
-    } catch (_) {
-      // Ignore in restricted iframe contexts
-    }
+    } catch (_) {}
   };
 
-  if (typeof document.startViewTransition === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.startViewTransition(commit);
+  if (
+    typeof document.startViewTransition === "function" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const vt = document.startViewTransition(commit);
+    vt.finished.then(() => {
+      initReveals();
+      handleScroll();
+    }).catch(() => {});
   } else {
     commit();
   }
@@ -73,7 +70,7 @@ window.addEventListener("popstate", () => {
 });
 
 /* ==========================================================================
-   SCROLL REVEALS & TIMELINE PROGRESS
+   SCROLL REVEALS & PROCESS PROGRESS
    ========================================================================== */
 function revealVisibleNow() {
   const active = document.querySelector(".page-view.active");
@@ -81,7 +78,7 @@ function revealVisibleNow() {
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   active.querySelectorAll("[data-reveal]:not(.is-visible)").forEach((el) => {
     const r = el.getBoundingClientRect();
-    if (r.top < vh * 0.94 && r.bottom > 0) {
+    if (r.top < vh + 60 && r.bottom > -20) {
       el.classList.add("is-visible");
     }
   });
@@ -93,7 +90,6 @@ function initReveals() {
   if (!active) return;
 
   const items = active.querySelectorAll("[data-reveal]");
-  items.forEach((el) => el.classList.remove("is-visible"));
 
   if ("IntersectionObserver" in window) {
     revealObserver = new IntersectionObserver(
@@ -105,13 +101,19 @@ function initReveals() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 60px 0px" }
     );
-    items.forEach((el) => revealObserver.observe(el));
+    items.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        revealObserver.observe(el);
+      }
+    });
+  } else {
+    items.forEach((el) => el.classList.add("is-visible"));
   }
 
   requestAnimationFrame(revealVisibleNow);
-  setTimeout(revealVisibleNow, 100);
+  setTimeout(revealVisibleNow, 120);
 }
 
 let scrollTick = false;
@@ -129,10 +131,10 @@ function handleScroll() {
   active.querySelectorAll("[data-process]").forEach((sec) => {
     const rect = sec.getBoundingClientRect();
     const vh = window.innerHeight || 800;
-    const p = Math.max(0, Math.min(1, (vh * 0.76 - rect.top) / (vh * 0.52)));
-    const fill = sec.querySelector(".process-track-fill");
+    const p = Math.max(0, Math.min(1, (vh * 0.78 - rect.top) / (vh * 0.5)));
+    const fill = sec.querySelector(".process-line-fill");
     if (fill) fill.style.width = `${(p * 100).toFixed(1)}%`;
-    sec.querySelectorAll(".process-step").forEach((step, idx) => {
+    sec.querySelectorAll(".step-box").forEach((step, idx) => {
       step.classList.toggle("active", p >= idx * 0.28 + 0.06);
     });
   });
@@ -166,13 +168,13 @@ function getChipValue(groupId) {
 }
 
 /* ==========================================================================
-   ELEKTROTECHNIK MULTI-MODE CONFIGURATOR (Reparatur | Installation | DGUV V3)
+   ELEKTROTECHNIK CONFIGURATOR (Reparatur | Installation | Prüfung)
    ========================================================================== */
 let elektroMode = "reparatur";
 
 function setElektroMode(mode, scrollToTool = false) {
   elektroMode = mode;
-  document.querySelectorAll("#el-mode-tabs .mode-tab").forEach((b) => {
+  document.querySelectorAll("#el-mode-tabs .seg-tab").forEach((b) => {
     b.classList.toggle("active", b.dataset.mode === mode);
   });
   document.querySelectorAll("#page-elektrotechnik .mode-pane").forEach((p) => {
@@ -181,8 +183,7 @@ function setElektroMode(mode, scrollToTool = false) {
   updateElektroConfig();
 
   if (scrollToTool) {
-    const el = document.getElementById("elektro-anfrage");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("elektro-anfrage")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
@@ -197,30 +198,28 @@ function updateElektroConfig() {
   let message = "";
 
   if (elektroMode === "reparatur") {
-    const cat = getChipValue("rep-cat-chips") || "Audio- / PA-Technik";
-    const sym = getChipValue("rep-sym-chips") || "Komplett ohne Funktion";
+    const cat = getChipValue("rep-cat-chips") || "Audio & PA";
+    const sym = getChipValue("rep-sym-chips") || "Ohne Funktion";
     rows = [
-      ["Bereich", "Elektronik- & Gerätereparatur"],
-      ["Geräteart", cat],
-      ["Fehlerbild", sym],
-      ["Abschluss", "Inkl. VDE-Sicherheitsprüfung"]
+      ["Anliegen", "Gerätereparatur"],
+      ["Gerät", cat],
+      ["Problem", sym]
     ];
     subject = `Reparaturanfrage: ${cat}`;
-    message = `Hallo Jonathan, ich habe eine Anfrage zur Gerätereparatur (${cat} – Fehlerbild: ${sym}). Lohnt sich ein Blick darauf?`;
+    message = `Hallo Jonathan, ich hätte ein Gerät zur Reparatur (${cat} – ${sym}). Kannst du dir das anschauen?`;
   } else if (elektroMode === "installation") {
     const work = getChipValue("inst-work-chips") || "Steckdosen & Schalter";
-    const loc = getChipValue("inst-loc-chips") || "Privat (Haus / Wohnung)";
+    const loc = getChipValue("inst-loc-chips") || "Privat";
     rows = [
-      ["Bereich", "Elektroinstallation & Service"],
-      ["Vorhaben", work],
-      ["Objekt", loc],
-      ["Region", "Kaufbeuren & Ostallgäu"]
+      ["Anliegen", "Elektroinstallation"],
+      ["Aufgabe", work],
+      ["Bereich", loc]
     ];
     subject = `Anfrage Elektroinstallation: ${work}`;
-    message = `Hallo Jonathan, ich suche Unterstützung im Bereich Elektroinstallation (${work}, ${loc}). Können wir kurz dazu sprechen?`;
+    message = `Hallo Jonathan, ich bräuchte Unterstützung bei einer Elektroinstallation (${work}, ${loc}). Hast du zeitnah Kapazität?`;
   } else {
     const qty = Number(document.getElementById("dguv-slider")?.value || 25);
-    const slot = getChipValue("dguv-slot-chips") || "Werktags tagsüber";
+    const slot = getChipValue("dguv-slot-chips") || "Tagsüber";
     const countLbl = document.getElementById("dguv-slider-val");
     if (countLbl) countLbl.textContent = `${qty} Geräte`;
 
@@ -228,20 +227,20 @@ function updateElektroConfig() {
     let duration = "ca. 45 – 60 Min.";
     if (mins > 60 && mins <= 150) duration = "ca. 1,5 – 2,5 Std.";
     else if (mins > 150 && mins <= 300) duration = "ca. 3 – 5 Std.";
-    else if (mins > 300) duration = "ca. 1 Arbeitstag";
+    else if (mins > 300) duration = "ca. 1 Tag";
 
     rows = [
-      ["Bereich", "DGUV V3 Geräteprüfung"],
-      ["Umfang", `ca. ${qty} Geräte`],
-      ["Zeitbedarf vor Ort", duration],
-      ["Wunschzeit", slot]
+      ["Anliegen", "Geräteprüfung"],
+      ["Anzahl", `ca. ${qty} Geräte`],
+      ["Dauer vor Ort", duration],
+      ["Zeitfenster", slot]
     ];
-    subject = `Anfrage DGUV V3 Prüfung (ca. ${qty} Geräte)`;
-    message = `Hallo Jonathan, ich interessiere mich für eine DGUV V3 Geräteprüfung für ca. ${qty} Geräte (${slot}). Kannst du mir ein unverbindliches Angebot senden?`;
+    subject = `Anfrage Geräteprüfung (ca. ${qty} Geräte)`;
+    message = `Hallo Jonathan, wir möchten ca. ${qty} Geräte prüfen lassen (${slot}). Kannst du mir kurz ein Angebot schicken?`;
   }
 
   rowsWrap.innerHTML = rows
-    .map(([k, v]) => `<div class="summary-row"><span>${k}</span><strong>${v}</strong></div>`)
+    .map(([k, v]) => `<div class="sum-item"><span>${k}</span><strong>${v}</strong></div>`)
     .join("");
 
   waBtn.href = `https://wa.me/4915225764767?text=${encodeURIComponent(message)}`;
@@ -252,9 +251,9 @@ function updateElektroConfig() {
    EVENTTECHNIK CONFIGURATOR
    ========================================================================== */
 function updateEventConfig() {
-  const occasion = getChipValue("ev-occ-chips") || "Geburtstag / Party";
-  const setup = getChipValue("ev-set-chips") || "Komplett-Setup (Ton & Licht)";
-  const service = getChipValue("ev-srv-chips") || "Inkl. Lieferung & Aufbau";
+  const occasion = getChipValue("ev-occ-chips") || "Party / Geburtstag";
+  const setup = getChipValue("ev-set-chips") || "Ton + Licht";
+  const service = getChipValue("ev-srv-chips") || "Mit Aufbau";
 
   const elOcc = document.getElementById("sum-ev-occ");
   const elSet = document.getElementById("sum-ev-set");
@@ -264,7 +263,7 @@ function updateEventConfig() {
   if (elSrv) elSrv.textContent = service;
 
   const subject = `Anfrage Eventtechnik: ${occasion}`;
-  const msg = `Hallo Jonathan, ich plane ein Event (${occasion}) und interessiere mich für "${setup}" (${service}). Hast du an meinem Wunschtermin noch Kapazität?`;
+  const msg = `Hallo Jonathan, ich plane eine Feier (${occasion}) und interessiere mich für "${setup}" (${service}). Hast du an meinem Termin noch frei?`;
 
   const wa = document.getElementById("ev-wa-btn");
   const mail = document.getElementById("ev-mail-btn");
